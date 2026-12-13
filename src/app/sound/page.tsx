@@ -2,66 +2,101 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Header } from "@/components/Chrome";
 import SiteFooter from "@/components/SiteFooter";
-import SoundPlayer from "@/components/SoundPlayer";
-import { getContent } from "@/lib/content";
+import SoundPlayer, { type Track } from "@/components/SoundPlayer";
+import { getContent, whatsappLink } from "@/lib/content";
 
-export const metadata: Metadata = { title: "Sound", description: "Original mixes from the Tru Studio edit suite." };
+export const metadata: Metadata = { title: "Sound", description: "Mixes, music edits and audio post from the Tru Studio edit suite." };
 export const revalidate = 60;
 
+const SERVICES = [
+  { title: "A mix for your day", line: "Your family's songs, blended into one piece for your entrance, first dance or film." },
+  { title: "Music edits for films", line: "Songs cut, extended and timed to the picture, for weddings and brand films." },
+  { title: "Audio clean-up", line: "Speeches, vows and interviews made clear, with crowd and wind noise taken down." },
+  { title: "Live and livestream sound", line: "A clean mix for your stream, taken from the desk and the room." },
+];
+
 export default async function SoundPage() {
-  const { mixes, films } = await getContent();
-  const tracks = mixes
+  const { mixes, films, contact } = await getContent();
+  const tracks: Track[] = mixes
     .filter((m) => m.audio_url)
     .map((m) => {
       const film = films.find((f) => f.id === m.film_id);
-      return { ...m, cover: m.cover_url ?? film?.poster_url ?? null, scoredFor: film?.title ?? m.film_title };
+      return { ...m, cover: m.cover_url ?? film?.poster_url ?? null, scoredFor: film?.title ?? m.film_title, filmHref: film ? `/work?film=${encodeURIComponent(film.id)}` : null };
     });
+  const filmCount = new Set(tracks.map((t) => t.scoredFor).filter(Boolean)).size;
+  const wa = whatsappLink(contact.phone, "Hi Tru Studio, I'd like a sound made.");
 
   return (
     <>
-    <div style={{ position: "relative", overflow: "hidden", minHeight: "100svh" }}>
       <Header current="sound" overlay={false} />
-      <section style={{ position: "relative", zIndex: 1, maxWidth: 1100, margin: "0 auto", padding: "72px var(--gutter) 48px", display: "flex", flexWrap: "wrap", gap: "20px 56px", justifyContent: "space-between", alignItems: "flex-end" }}>
-        <h1 className="h-mega" style={{ maxWidth: "10ch" }}>Sound from the edit suite.</h1>
-        <p className="lead" style={{ maxWidth: "36ch", fontSize: 17 }}>Original mixes our editors build for Tru Studio films. Each one was made for a real day, then kept.</p>
-      </section>
-      {tracks.length ? (
-        <SoundPlayer tracks={tracks} />
-      ) : (
-        <>
-          <img src="/stills/s23.jpg" alt="" aria-hidden="true" style={{ position: "absolute", top: -120, left: -120, width: "calc(100% + 240px)", height: 1300, objectFit: "cover", filter: "blur(90px) saturate(1.3)", opacity: 0.35, zIndex: 0, WebkitMaskImage: "radial-gradient(60% 55% at 50% 35%, #000 30%, transparent 100%)", maskImage: "radial-gradient(60% 55% at 50% 35%, #000 30%, transparent 100%)" }} />
-          <section style={{ position: "relative", zIndex: 1, maxWidth: 1100, margin: "0 auto", padding: "0 var(--gutter) 40px" }}>
-            <div className="glass" style={{ borderRadius: 32, padding: 24, display: "flex", flexDirection: "column", gap: 22 }}>
-              <div style={{ display: "flex", flexWrap: "wrap", gap: "20px 24px", alignItems: "center" }}>
-                <img src="/stills/s23.jpg" alt="Still from Ile Oko Ya" style={{ width: 132, height: 132, objectFit: "cover", borderRadius: 22, flex: "0 0 auto" }} />
-                <div style={{ flex: "1 1 260px", minWidth: 0, display: "flex", flexDirection: "column", gap: 6 }}>
-                  <p style={{ margin: 0, fontSize: 14, fontWeight: 500, color: "var(--ink-on-glass)" }}>Coming soon</p>
-                  <h2 style={{ margin: 0, fontWeight: 600, fontSize: "clamp(26px, 3vw, 38px)", lineHeight: 1.05, letterSpacing: "-0.03em" }}>The first mixes are being mastered</h2>
-                  <p style={{ margin: 0, fontSize: 15, color: "var(--ink-on-glass)" }}>Every film we make gets a sound of its own. They’ll play here soon.</p>
-                </div>
-                <span aria-hidden="true" style={{ width: 72, height: 72, borderRadius: 36, background: "rgba(242,237,228,0.18)", display: "inline-flex", alignItems: "center", justifyContent: "center", flex: "0 0 auto" }}>
-                  <svg width="20" height="22" viewBox="0 0 20 22" aria-hidden="true"><path d="M3 1.5l16 9.5-16 9.5z" fill="rgba(242,237,228,0.6)" /></svg>
-                </span>
-              </div>
-              <div aria-hidden="true" style={{ display: "flex", alignItems: "center", gap: 3, height: 72 }}>
-                {Array.from({ length: 96 }, (_, k) => 0.25 + 0.75 * Math.abs(Math.sin(k * 0.37 + 3) * Math.cos(k * 0.11 + 1))).map((v, k) => (
-                  <div key={k} style={{ flex: "1 1 0", minWidth: 2, borderRadius: 2, height: Math.round(8 + v * 62), background: "rgba(242,237,228,0.22)" }} />
-                ))}
+      <main>
+        <section className="pad sound-hero">
+          <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+            <h1 className="h-mega" style={{ maxWidth: "11ch" }}>Sound from the edit suite.</h1>
+            <p className="lead" style={{ maxWidth: "42ch", color: "var(--ink-soft)" }}>
+              Every Tru Studio film gets its own sound. Hear the mixes we made for real days, the song they started from, and the film they ended up in.
+            </p>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
+              <Link href="/enquire?type=sound" className="btn btn-solid" style={{ minHeight: 46 }}>Get a sound made</Link>
+              {tracks.length > 0 && (
+                <a href="#featured-mix" className="btn btn-glass glass" style={{ minHeight: 46, padding: "0 20px 0 6px" }}>
+                  <span style={{ width: 32, height: 32, borderRadius: 16, background: "var(--ink)", display: "inline-flex", alignItems: "center", justifyContent: "center" }}>
+                    <svg width="11" height="13" viewBox="0 0 11 13" aria-hidden="true"><path d="M1 .5l9.5 6-9.5 6z" fill="#0E0D0C" /></svg>
+                  </span>
+                  Play the latest mix
+                </a>
+              )}
+            </div>
+          </div>
+          {tracks.length >= 3 && (
+            <p className="sound-count">{tracks.length} mixes{filmCount ? ` · ${filmCount} films` : ""} · mixed in-house</p>
+          )}
+        </section>
+
+        {tracks.length ? (
+          <SoundPlayer tracks={tracks} />
+        ) : (
+          <section className="pad" style={{ maxWidth: 1200, margin: "0 auto", paddingTop: 36 }}>
+            <div className="glass-soft" style={{ padding: "28px", display: "flex", flexWrap: "wrap", gap: 20, alignItems: "center" }}>
+              <div style={{ flex: "1 1 260px", display: "flex", flexDirection: "column", gap: 6 }}>
+                <span style={{ fontSize: 13, color: "var(--muted)" }}>Coming soon</span>
+                <h2 className="h-display" style={{ fontSize: "clamp(24px, 2.4vw, 34px)" }}>The first mixes are being mastered.</h2>
               </div>
             </div>
           </section>
-          <section style={{ position: "relative", zIndex: 1, maxWidth: 1100, margin: "0 auto", padding: "0 var(--gutter) 112px", display: "flex", flexDirection: "column", gap: 20, alignItems: "flex-start" }}>
-            <div aria-hidden="true" className="glass" style={{ maxWidth: "100%", overflowX: "auto", borderRadius: 999, padding: 5, display: "flex", gap: 2, opacity: 0.7 }}>
-              {["Cinematic", "Afro", "Celebration", "Emotional", "Ambient"].map((m) => (
-                <span key={m} style={{ flex: "0 0 auto", minHeight: 40, padding: "0 18px", borderRadius: 999, display: "inline-flex", alignItems: "center", fontSize: 14, fontWeight: 500 }}>{m}</span>
+        )}
+
+        <section className="pad" style={{ maxWidth: 1200, margin: "0 auto", paddingTop: 88 }}>
+          <div className="split-2" style={{ alignItems: "start" }}>
+            <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+              <h2 className="h-display">Sound we make</h2>
+              <p style={{ margin: 0, fontSize: 16, lineHeight: 1.6, color: "var(--ink-soft)", maxWidth: "38ch" }}>For our films and for yours. Bring a song, a recording or just a feeling, and we’ll make it sound like the day.</p>
+            </div>
+            <div className="sound-services">
+              {SERVICES.map((s) => (
+                <div key={s.title}>
+                  <div style={{ fontSize: 18, marginBottom: 6 }}>{s.title}</div>
+                  <div style={{ fontSize: 15, lineHeight: 1.55, color: "var(--muted)" }}>{s.line}</div>
+                </div>
               ))}
             </div>
-            <Link href="/enquire" className="btn btn-solid">Ask about a sound for your day</Link>
-          </section>
-        </>
-      )}
-    </div>
-    <SiteFooter />
+          </div>
+        </section>
+
+        <section className="pad" style={{ maxWidth: 1200, margin: "0 auto", padding: "88px var(--gutter) 96px" }}>
+          <div className="glass-soft" style={{ padding: "clamp(24px, 4vw, 48px)", display: "flex", flexWrap: "wrap", gap: "24px 48px", alignItems: "center", justifyContent: "space-between" }}>
+            <div style={{ display: "flex", flexDirection: "column", gap: 10, maxWidth: 520 }}>
+              <h2 className="h-display" style={{ fontSize: "clamp(28px, 3vw, 42px)" }}>Get a sound made.</h2>
+              <p style={{ margin: 0, fontSize: 16, lineHeight: 1.6, color: "var(--ink-soft)" }}>Send us the songs and the moment, and we’ll reply on WhatsApp within a working day with how we’d approach it.</p>
+            </div>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
+              <Link href="/enquire?type=sound" className="btn btn-solid" style={{ minHeight: 46 }}>Start a sound enquiry</Link>
+              {wa && <a href={wa} className="btn btn-glass glass" style={{ minHeight: 46 }}>WhatsApp us</a>}
+            </div>
+          </div>
+        </section>
+      </main>
+      <SiteFooter />
     </>
   );
 }

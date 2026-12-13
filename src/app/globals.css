@@ -320,4 +320,29 @@ body::before {
   .date-panel { margin: -56px 16px 0; padding: 28px 20px !important; }
 }
 @media (prefers-reduced-motion: reduce) { body::before { animation: none; } }
+
+/* Sound page */
+.sound-hero { max-width: 1200px; margin: 0 auto; padding-top: 56px; display: grid; grid-template-columns: 1.1fr 1fr; gap: 24px 40px; align-items: end; }
+.sound-count { margin: 0; font-size: 14px; color: var(--muted); justify-self: end; text-align: right; }
+.sound-feature { display: grid; grid-template-columns: 300px minmax(0, 1fr); overflow: hidden; scroll-margin-top: 100px; }
+.sound-cover { position: relative; min-height: 300px; }
+.sound-body { min-width: 0; padding: 26px 28px; display: flex; flex-direction: column; gap: 16px; }
+.sound-play { width: 60px; height: 60px; flex: 0 0 auto; border-radius: 30px; border: 0; background: var(--ink); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: transform 0.2s ease; }
+.sound-play:active { transform: scale(0.95); }
+.ab-switch { align-self: flex-start; display: inline-flex; padding: 4px; border-radius: 999px; background: rgba(242, 237, 228, 0.06); border: 1px solid rgba(242, 237, 228, 0.1); }
+.ab-switch button { min-height: 34px; padding: 0 14px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); font: inherit; font-size: 13px; cursor: pointer; }
+.ab-switch button[aria-pressed="true"] { background: var(--ink); color: var(--ground); font-weight: 500; }
+.ab-tag { align-self: flex-start; margin-top: 2px; font-size: 11px; padding: 2px 8px; border-radius: 999px; border: 1px solid rgba(242, 237, 228, 0.2); color: var(--ink-soft); }
+.mix-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.mix-card { display: flex; align-items: center; gap: 14px; padding: 10px; border-radius: 14px; color: var(--ink); font: inherit; cursor: pointer; text-align: left; min-width: 0; }
+.mix-card:hover, .mix-card.is-on { border-color: rgba(242, 237, 228, 0.22); }
+.sound-services { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 32px; }
+@media (max-width: 900px) {
+  .sound-hero { grid-template-columns: 1fr; padding-top: 32px; }
+  .sound-count { justify-self: start; text-align: left; }
+  .sound-feature { grid-template-columns: 1fr; }
+  .sound-cover { min-height: 220px; }
+  .sound-body { padding: 20px; }
+  .mix-grid, .sound-services { grid-template-columns: 1fr; }
+}
 }

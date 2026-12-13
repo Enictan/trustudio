@@ -15,7 +15,8 @@ const KINDS = [
 ];
 
 export default function EnquiryForm({ defaultType }: { defaultType?: string }) {
-  const initialType = KINDS.some((k) => k.value === defaultType) ? defaultType : "wedding";
+  const isSound = defaultType === "sound";
+  const initialType = isSound ? "other" : KINDS.some((k) => k.value === defaultType) ? defaultType : "wedding";
   const [state, setState] = useState<"idle" | "sending" | "sent">("idle");
   const [error, setError] = useState<string | null>(null);
 
@@ -54,7 +55,7 @@ export default function EnquiryForm({ defaultType }: { defaultType?: string }) {
       </label>
       <label className="field-label">Date<input className="field" name="event_date" type="date" /></label>
       <label className="field-label">City<input className="field" name="city" autoComplete="address-level2" /></label>
-      <label className="field-label" style={{ gridColumn: "1 / -1" }}>Tell us the story<textarea className="field" name="message" rows={4} style={{ resize: "vertical" }} /></label>
+      <label className="field-label" style={{ gridColumn: "1 / -1" }}>Tell us the story<textarea className="field" name="message" rows={4} style={{ resize: "vertical" }} defaultValue={isSound ? "I'd like a sound made for " : undefined} /></label>
       <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: "absolute", left: -9999, width: 1, height: 1, opacity: 0 }} />
       {error && <p role="alert" style={{ gridColumn: "1 / -1", margin: 0, color: "#F2B8A9", fontSize: 15 }}>{error}</p>}
       <button type="submit" className="btn btn-solid" disabled={state === "sending"} style={{ gridColumn: "1 / -1", justifySelf: "start", minHeight: 46, padding: "0 24px", fontSize: 15 }}>

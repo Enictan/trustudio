@@ -29,6 +29,10 @@ export type Mix = {
   duration_sec: number | null;
   audio_url: string | null;
   cover_url: string | null;
+  /** Who it was made for, what changed, and the original song (dashboard v57; may be absent). */
+  story?: string | null;
+  note?: string | null;
+  original_url?: string | null;
 };
 
 export type Testimonial = { name: string; event_label: string | null; quote: string; featured: boolean };
