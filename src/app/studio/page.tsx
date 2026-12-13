@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Header } from "@/components/Chrome";
 import SiteFooter from "@/components/SiteFooter";
-import { HowItWorks, Questions, Reviews } from "@/components/Sections";
+import { Questions, Reviews } from "@/components/Sections";
+import Timeline from "@/components/Timeline";
 import { getContent } from "@/lib/content";
 import { CREW, STATS } from "@/lib/studio";
 
@@ -42,7 +43,7 @@ export default async function StudioPage() {
           </div>
         </section>
 
-        <HowItWorks
+        <Timeline
           id="how"
           title="How we work"
           steps={[

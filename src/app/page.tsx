@@ -3,7 +3,8 @@ import { Header } from "@/components/Chrome";
 import SiteFooter from "@/components/SiteFooter";
 import HeroVideo from "@/components/HeroVideo";
 import RecentWork from "@/components/RecentWork";
-import { HowItWorks, PhotoBand, Reviews } from "@/components/Sections";
+import { PhotoBand, Reviews } from "@/components/Sections";
+import Timeline from "@/components/Timeline";
 import { getContent, mmss, whatsappLink } from "@/lib/content";
 import { STATS, CLIENTS } from "@/lib/studio";
 
@@ -111,7 +112,7 @@ export default async function Home() {
           </div>
         </section>
 
-        <HowItWorks
+        <Timeline
           title="How it works"
           steps={[
             { title: "Enquire", text: "Tell us about your project. We reply on WhatsApp within a working day." },

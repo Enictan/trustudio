@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Header } from "@/components/Chrome";
 import SiteFooter from "@/components/SiteFooter";
-import { FilmPanel, FilmRow, HowItWorks, Questions, Reviews } from "@/components/Sections";
+import { FilmPanel, FilmRow, Questions, Reviews } from "@/components/Sections";
+import Timeline from "@/components/Timeline";
 import { getContent, whatsappLink } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -55,7 +56,7 @@ export default async function WeddingsPage() {
           </section>
         )}
 
-        <HowItWorks
+        <Timeline
           title="How it works"
           steps={[
             { title: "Enquire", text: "Tell us your date. We reply on WhatsApp within a working day." },
