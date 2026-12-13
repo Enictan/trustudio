@@ -77,15 +77,16 @@ export function FilmRow({ title, films, moreHref, moreLabel }: { title: string; 
 export type Step = { title: string; text: string };
 
 export function HowItWorks({ id, title, steps }: { id?: string; title: string; steps: Step[] }) {
+  const n = steps.length;
   return (
-    <section id={id} style={{ marginTop: 140, background: "var(--surface)", borderTop: "1px solid var(--hairline)", borderBottom: "1px solid var(--hairline)", padding: "120px var(--gutter)", scrollMarginTop: 80 }}>
-      <h2 className="h-display" style={{ marginBottom: 56 }}>{title}</h2>
+    <section id={id} className="how" style={{ scrollMarginTop: 80 }}>
+      <h2 className="h-display" style={{ marginBottom: 64 }}>{title}</h2>
       <ol className="steps">
         {steps.map((s, i) => (
-          <li key={s.title} style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-            <span aria-hidden="true" style={{ fontSize: 56, fontWeight: 300, letterSpacing: "-0.04em", color: i === steps.length - 1 ? "var(--ink)" : "var(--field-line)" }}>{i + 1}</span>
-            <span style={{ fontSize: 18, fontWeight: 500 }}>{s.title}</span>
-            <span style={{ fontSize: 15, lineHeight: 1.55, color: "var(--muted)" }}>{s.text}</span>
+          <li key={s.title} className="step">
+            <span aria-hidden="true" className="step-num" style={{ opacity: 0.35 + (0.65 * i) / Math.max(1, n - 1) }}>{i + 1}</span>
+            <span style={{ fontSize: 19, fontWeight: 500, letterSpacing: "-0.01em" }}>{s.title}</span>
+            <span style={{ fontSize: 15, lineHeight: 1.6, color: "var(--muted)", maxWidth: "26ch" }}>{s.text}</span>
           </li>
         ))}
       </ol>
