@@ -48,7 +48,7 @@ export default async function Home() {
         </section>
 
         {CLIENTS.length > 0 && (
-          <section aria-label="Clients" className="pad" style={{ padding: "36px var(--gutter)", display: "flex", flexWrap: "wrap", gap: "16px 48px", alignItems: "center", justifyContent: "space-between" }}>
+          <section aria-label="Clients" className="pad" style={{ paddingTop: 36, paddingBottom: 36, display: "flex", flexWrap: "wrap", gap: "16px 48px", alignItems: "center", justifyContent: "space-between" }}>
             <span style={{ fontSize: 14, color: "var(--muted)" }}>Trusted by brands, planners and families</span>
             <div style={{ display: "flex", flexWrap: "wrap", gap: "12px 44px", fontSize: 19, fontWeight: 500, letterSpacing: "-0.01em", color: "var(--stone)" }}>
               {CLIENTS.map((c) => <span key={c}>{c}</span>)}

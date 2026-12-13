@@ -56,7 +56,7 @@ export default async function SoundPage() {
         {tracks.length ? (
           <SoundPlayer tracks={tracks} />
         ) : (
-          <section className="pad" style={{ maxWidth: 1200, margin: "0 auto", paddingTop: 36 }}>
+          <section className="pad" style={{ paddingTop: 36 }}>
             <div className="glass-soft" style={{ padding: "28px", display: "flex", flexWrap: "wrap", gap: 20, alignItems: "center" }}>
               <div style={{ flex: "1 1 260px", display: "flex", flexDirection: "column", gap: 6 }}>
                 <span style={{ fontSize: 13, color: "var(--muted)" }}>Coming soon</span>
@@ -66,7 +66,7 @@ export default async function SoundPage() {
           </section>
         )}
 
-        <section className="pad" style={{ maxWidth: 1200, margin: "0 auto", paddingTop: 88 }}>
+        <section className="pad" style={{ paddingTop: 88 }}>
           <div className="split-2" style={{ alignItems: "start" }}>
             <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
               <h2 className="h-display">Sound we make</h2>
@@ -83,7 +83,7 @@ export default async function SoundPage() {
           </div>
         </section>
 
-        <section className="pad" style={{ maxWidth: 1200, margin: "0 auto", padding: "88px var(--gutter) 96px" }}>
+        <section className="pad" style={{ padding: "88px var(--gutter) 96px" }}>
           <div className="glass-soft" style={{ padding: "clamp(24px, 4vw, 48px)", display: "flex", flexWrap: "wrap", gap: "24px 48px", alignItems: "center", justifyContent: "space-between" }}>
             <div style={{ display: "flex", flexDirection: "column", gap: 10, maxWidth: 520 }}>
               <h2 className="h-display" style={{ fontSize: "clamp(28px, 3vw, 42px)" }}>Get a sound made.</h2>

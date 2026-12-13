@@ -77,7 +77,7 @@ export default function SiteHeader({ current, overlay = true, whatsapp, instagra
             borderWidth: solid ? "0 0 1px 0" : 0,
             boxShadow: solid ? undefined : "none",
             transition: "padding 0.3s ease",
-            padding: scrolled ? "8px var(--gutter)" : "14px var(--gutter)",
+            padding: scrolled ? "8px var(--edge)" : "14px var(--edge)",
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",

@@ -390,4 +390,36 @@ body::before {
   .glass, .glass-soft, .header-glass { -webkit-backdrop-filter: none; backdrop-filter: none; background: #232120; }
   .glass::after, .glass-soft::after { display: none; }
 }
+
+/* One centred column, site-wide: the page sits in the middle with breathing room either side */
+:root { --col: 1200px; --edge: max(var(--gutter), calc((100% - var(--col)) / 2)); }
+.pad, .how, .wrap, .wrap-wide, .enq-page { box-sizing: border-box; max-width: calc(var(--col) + 2 * var(--gutter)); margin-left: auto; margin-right: auto; }
+/* Big photos become rounded frames inside the column */
+.photo-hero, .enq-band, .date-split, .framed {
+  width: min(var(--col), calc(100% - 2 * var(--gutter)));
+  margin-left: auto !important;
+  margin-right: auto !important;
+  border-radius: 24px;
+  overflow: hidden;
+}
+.photo-hero { margin-top: 84px; min-height: min(70svh, 640px); }
+.photo-hero-copy { padding: 96px clamp(20px, 3vw, 44px) 40px; }
+.enq-band { min-height: 520px !important; }
+.enq-band .hero-right { padding: 72px clamp(20px, 3vw, 44px) !important; }
+.date-split { min-height: 440px !important; }
+.date-panel { margin: 0 24px 0 -64px; }
+.work-hero { margin-top: 84px; height: min(70svh, 640px); min-height: 460px; }
+.work-rows .row-scroll { padding-left: var(--edge); padding-right: var(--edge); scroll-padding-left: var(--edge); }
+.work-rows h2 { padding-left: var(--edge) !important; padding-right: var(--edge) !important; }
+@media (max-width: 900px) {
+  .photo-hero { margin-top: 76px; min-height: 74svh; }
+  .photo-hero-copy { padding: 96px 20px 28px; }
+  .photo-hero, .enq-band, .date-split, .framed { border-radius: 18px; }
+  .enq-band { min-height: 78svh !important; align-items: flex-end !important; justify-content: flex-start !important; }
+  .enq-band .hero-right { padding: 40px 20px 28px !important; align-self: stretch !important; justify-content: flex-end; }
+  .enq-band .scrim-side { background: linear-gradient(180deg, rgba(14,13,12,0) 30%, rgba(14,13,12,0.7) 58%, rgba(14,13,12,0.92) 100%) !important; }
+  .side-img.band-img { -webkit-mask-image: none !important; mask-image: none !important; width: 100% !important; height: 70% !important; object-position: 40% 20% !important; }
+  .date-panel { margin: -56px 12px 12px !important; }
+  .work-hero { margin-top: 76px; height: 70svh; }
+}
 }

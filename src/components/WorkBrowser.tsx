@@ -46,13 +46,13 @@ export default function WorkBrowser({ films, initialFilm }: { films: Film[]; ini
   return (
     <>
       {featured && (
-        <section style={{ position: "relative", height: "86svh", minHeight: 600, overflow: "hidden" }}>
+        <section className="framed work-hero" style={{ position: "relative", overflow: "hidden" }}>
           {featured.poster_url && <img src={featured.poster_url} alt={`Still from ${featured.title}`} className="cover hero-media fade-bottom" />}
           <div aria-hidden="true" style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(14,13,12,0.7) 0%, rgba(14,13,12,0) 28%)" }} />
           <span className="scrim-left" />
-          <div style={{ position: "absolute", left: "var(--gutter)", bottom: 72, width: "min(500px, calc(100% - 8vw))", display: "flex", flexDirection: "column", gap: 14 }}>
+          <div style={{ position: "absolute", left: "clamp(20px, 3vw, 44px)", bottom: 40, width: "min(500px, calc(100% - 40px))", display: "flex", flexDirection: "column", gap: 14 }}>
             <span style={{ fontSize: 14, fontWeight: 500, color: "var(--ink-on-glass)" }}>New film</span>
-            <h1 className="h-page" style={{ fontSize: "clamp(40px, 5vw, 72px)" }}>{featured.title}</h1>
+            <h1 className="h-mega" style={{ fontSize: "clamp(36px, 4.4vw, 64px)" }}>{featured.title}</h1>
             <p style={{ margin: 0, fontSize: 15, color: "var(--ink-on-glass)" }}>{metaLine(featured)}</p>
             {featured.story && <p style={{ margin: 0, fontSize: 17, lineHeight: 1.55 }}>{featured.story}</p>}
             <div style={{ display: "flex", flexWrap: "wrap", gap: 10, marginTop: 4 }}>
@@ -68,7 +68,7 @@ export default function WorkBrowser({ films, initialFilm }: { films: Film[]; ini
         </section>
       )}
 
-      <main style={{ position: "relative", marginTop: -8, paddingBottom: 96, display: "flex", flexDirection: "column", gap: 36 }}>
+      <main className="work-rows" style={{ position: "relative", paddingTop: 40, paddingBottom: 96, display: "flex", flexDirection: "column", gap: 36 }}>
         {rows.map((row) => (
           <section key={row.id} id={row.id === "wedding" ? "wedding" : row.id} style={{ display: "flex", flexDirection: "column", gap: 4, scrollMarginTop: 72 }}>
             <h2 className="h-section" style={{ padding: "0 var(--gutter)", fontSize: 22 }}>{row.title}</h2>

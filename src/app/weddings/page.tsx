@@ -40,7 +40,7 @@ export default async function WeddingsPage() {
         </section>
 
         {planners.length >= 2 && (
-          <section aria-label="Planners" style={{ padding: "36px var(--gutter)", display: "flex", flexWrap: "wrap", gap: "16px 48px", alignItems: "center", justifyContent: "space-between" }}>
+          <section aria-label="Planners" className="pad" style={{ paddingTop: 36, paddingBottom: 36, display: "flex", flexWrap: "wrap", gap: "16px 48px", alignItems: "center", justifyContent: "space-between" }}>
             <span style={{ fontSize: 14, color: "var(--muted)" }}>Planners we work with</span>
             <div style={{ display: "flex", flexWrap: "wrap", gap: "12px 48px", fontSize: 19, fontWeight: 500, color: "var(--stone)" }}>
               {planners.map((p) => <span key={p}>{p}</span>)}

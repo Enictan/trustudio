@@ -93,7 +93,7 @@ export default function SoundPlayer({ tracks }: { tracks: Track[] }) {
         onEnded={() => { if (sel < tracks.length - 1 && side === "mix") pick(sel + 1); else setPlaying(false); }}
       />
 
-      <section className="pad" style={{ maxWidth: 1200, margin: "0 auto", paddingTop: 36 }}>
+      <section className="pad" style={{ paddingTop: 36 }}>
         <div id="featured-mix" className="glass-soft sound-feature">
           <div className="sound-cover">
             {cur.cover ? <img src={cur.cover} alt="" className="cover" /> : <span className="cover" style={{ background: "rgba(242,237,228,0.05)" }} />}
@@ -143,7 +143,7 @@ export default function SoundPlayer({ tracks }: { tracks: Track[] }) {
       </section>
 
       {tracks.length > 1 && (
-        <section className="pad" style={{ maxWidth: 1200, margin: "0 auto", paddingTop: 64 }}>
+        <section className="pad" style={{ paddingTop: 64 }}>
           <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "flex-end", gap: 16, marginBottom: 20 }}>
             <h2 className="h-display">The mixes</h2>
             {moods.length > 2 && (
