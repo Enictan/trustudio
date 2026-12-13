@@ -14,7 +14,7 @@ const CREW = [
 ];
 
 const DOORS = [
-  { title: "Weddings", line: "Wedding films in Lagos, across Nigeria and abroad.", img: "/stills/s5.jpg", alt: "A bride at a window in her gown", href: "/work#wedding" },
+  { title: "Weddings", line: "Wedding films, at home and abroad.", img: "/stills/s5.jpg", alt: "A bride at a window in her gown", href: "/work#wedding" },
   { title: "Brands", line: "Campaigns, product films, launches and conference recaps.", img: "/stills/s38.jpg", alt: "Coral beads and flowers styled on a table", href: "/work#brands" },
   { title: "Film & Documentary", line: "Documentaries, short films and founder stories.", img: "/stills/s35.jpg", alt: "A woman in a plum gele and lace smiles against a wall", href: "/work#film" },
   { title: "Live", line: "Livestreams with graphics and on-screen hosting.", img: "/stills/s8.jpg", alt: "A performer on stage under green light", href: "/work#live" },
@@ -40,7 +40,7 @@ export default async function Home() {
           <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, padding: "0 var(--gutter) 56px", display: "flex", flexWrap: "wrap", gap: 28, alignItems: "flex-end", justifyContent: "space-between" }}>
             <div style={{ maxWidth: 820, display: "flex", flexDirection: "column", gap: 18 }}>
               <h1 className="h-hero">Everything starts with a story.</h1>
-              <p className="lead" style={{ maxWidth: 520 }}>Wedding, brand, documentary and live films, made in Lagos and filmed wherever the story is.</p>
+              <p className="lead" style={{ maxWidth: 520 }}>Wedding, brand, documentary and live films, filmed wherever the story is.</p>
             </div>
             <Link href="/work#reel" className="btn btn-glass glass" style={{ minHeight: 52, padding: "0 22px 0 8px", fontSize: 16 }}>
               <span style={{ width: 36, height: 36, borderRadius: 18, background: "var(--ink)", display: "inline-flex", alignItems: "center", justifyContent: "center" }}>
@@ -54,7 +54,7 @@ export default async function Home() {
         <section className="wrap" style={{ padding: "128px var(--gutter) 96px", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: "32px 64px", alignItems: "end" }}>
           <h2 className="h-statement">We make films about people and the moments that shape them.</h2>
           <p className="lead" style={{ maxWidth: "52ch", color: "var(--ink-soft)", fontWeight: 300 }}>
-            The same eye for story runs through every film we make. Yoruba, Igbo and Hausa traditions, and modern Lagos, filmed with care rather than as decoration.
+            The same eye for story runs through every film we make. Yoruba, Igbo and Hausa traditions, and modern life, filmed with care rather than as decoration.
           </p>
         </section>
 

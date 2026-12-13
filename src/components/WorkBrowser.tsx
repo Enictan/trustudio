@@ -6,7 +6,7 @@ import FilmPlayer from "@/components/FilmPlayer";
 import { CATEGORY_LABEL, metaLine, type Film, type FilmCategory } from "@/lib/content";
 
 const ORDER: FilmCategory[] = ["wedding", "brands", "film", "live"];
-const REEL: Film = { id: "reel", title: "Tru Studio reel", category: "wedding", kind: "Showreel", city: "Lagos", year: null, story: "A few moments from the films we've made.", poster_url: "/stills/hero.jpg", video_url: "/reel.mp4", planner: null, crew: null, featured: false };
+const REEL: Film = { id: "reel", title: "Tru Studio reel", category: "wedding", kind: "Showreel", city: null, year: null, story: "A few moments from the films we've made.", poster_url: "/stills/hero.jpg", video_url: "/reel.mp4", planner: null, crew: null, featured: false };
 
 export default function WorkBrowser({ films, initialFilm }: { films: Film[]; initialFilm?: string }) {
   const [openId, setOpenId] = useState<string | null>(initialFilm ?? null);
