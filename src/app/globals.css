@@ -1,64 +1,119 @@
 @import "tailwindcss";
 
-/* Trajan Pro 3 Font Face Declarations */
-@font-face {
-  font-family: "Trajan Pro 3";
-  src: url("../assets/fonts/TrajanPro3-Regular.otf") format("opentype");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Trajan Pro 3";
-  src: url("../assets/fonts/TrajanPro3-Bold.otf") format("opentype");
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-
+/* Tru Studio design tokens (mirrors the Tru Studio design system) */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --ground: #0e0d0c;
+  --surface: #161513;
+  --surface-raised: #1a1916;
+  --hairline: #2a2925;
+  --field-line: #4a473f;
+  --ink: #f2ede4;
+  --ink-on-glass: #e4ded3;
+  --ink-soft: #cfc9be;
+  --muted: #a39d92;
+  --stone: #8a847b;
+  --ivory-ink: #141311;
+  --gutter: 4vw;
+  --font-inter: "Inter Variable", "Inter";
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+@layer components {
+html { background: var(--ground); color-scheme: dark; }
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: "Quicksand", Arial, Helvetica, sans-serif;
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--font-inter), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+img, video { display: block; max-width: 100%; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+/* Glass: only for controls that float over footage */
+.glass {
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(140deg, rgba(242, 237, 228, 0.08), rgba(242, 237, 228, 0) 60%), rgba(14, 13, 12, 0.55);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  backdrop-filter: blur(20px) saturate(150%);
+  border: 1px solid rgba(242, 237, 228, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 8px 24px rgba(0, 0, 0, 0.22);
+}
+.glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(100% 60% at 20% 0%, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0) 55%);
+  pointer-events: none;
+  z-index: -1;
+}
+@media (prefers-reduced-transparency: reduce) {
+  .glass { -webkit-backdrop-filter: none; backdrop-filter: none; background: #1c1b19; }
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass { background: rgba(24, 23, 21, 0.94); }
 }
 
-/* Tailwind font utilities for Google Fonts */
-.font-quicksand {
-  font-family: "Quicksand", Arial, Helvetica, sans-serif;
+.header-glass { background: rgba(14, 13, 12, 0.78); -webkit-backdrop-filter: blur(24px) saturate(150%); backdrop-filter: blur(24px) saturate(150%); }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 48px; padding: 0 24px; border-radius: 999px; border: 0;
+  font: inherit; font-size: 15px; font-weight: 600; cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
 }
-.font-playfair {
-  font-family: "Playfair Display", serif;
+.btn:active { transform: scale(0.97); }
+.btn-solid { background: var(--ink); color: var(--ground); }
+.btn-solid:hover { background: #fff; }
+.btn-glass { color: var(--ink); font-weight: 500; }
+.btn-glass:hover { background: linear-gradient(140deg, rgba(242, 237, 228, 0.16), rgba(242, 237, 228, 0.04) 60%), rgba(14, 13, 12, 0.45); }
+.btn-outline { color: var(--ink); font-weight: 500; border: 1px solid rgba(242, 237, 228, 0.35); background: transparent; }
+.btn-outline:hover { background: rgba(242, 237, 228, 0.1); }
+.icon-btn { width: 44px; height: 44px; padding: 0; border-radius: 22px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+
+/* Header links */
+.nav-link { position: relative; min-height: 44px; display: inline-flex; align-items: center; padding: 0 14px; color: var(--ink-on-glass); font-size: 15px; font-weight: 500; transition: color 0.2s ease; }
+.nav-link:hover, .nav-link[aria-current="page"] { color: #fff; }
+.nav-link[aria-current="page"]::after { content: ""; position: absolute; left: 50%; bottom: 6px; width: 4px; height: 4px; margin-left: -2px; border-radius: 2px; background: var(--ink); }
+
+/* Type */
+.h-hero { margin: 0; font-weight: 600; font-size: clamp(44px, 7vw, 104px); line-height: 0.98; letter-spacing: -0.035em; }
+.h-page { margin: 0; font-weight: 600; font-size: clamp(40px, 6vw, 88px); line-height: 0.98; letter-spacing: -0.04em; }
+.h-statement { margin: 0; font-weight: 600; font-size: clamp(32px, 3.8vw, 54px); line-height: 1.06; letter-spacing: -0.03em; }
+.h-section { margin: 0; font-weight: 600; font-size: clamp(26px, 2.4vw, 34px); letter-spacing: -0.02em; }
+.lead { margin: 0; font-size: 18px; line-height: 1.6; color: var(--ink-on-glass); }
+
+/* Layout */
+.wrap { max-width: 1200px; margin: 0 auto; padding: 0 var(--gutter); }
+.wrap-wide { max-width: 1360px; margin: 0 auto; padding: 0 2vw; }
+.section { padding-bottom: 128px; }
+.scrim-bottom { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(14, 13, 12, 0) 45%, rgba(14, 13, 12, 0.85) 100%); pointer-events: none; }
+.scrim-left { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(14, 13, 12, 0.85) 0%, rgba(14, 13, 12, 0.45) 42%, rgba(14, 13, 12, 0) 72%); pointer-events: none; }
+.cover { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+/* Film rows */
+.row-scroll { display: flex; gap: 12px; overflow-x: auto; padding: 12px var(--gutter) 20px; scroll-snap-type: x proximity; scrollbar-width: none; }
+.row-scroll::-webkit-scrollbar { display: none; }
+.poster { position: relative; flex: 0 0 min(320px, 78vw); aspect-ratio: 16 / 10; border-radius: 20px; overflow: hidden; background: var(--surface-raised); border: 0; padding: 0; cursor: pointer; text-align: left; color: var(--ink); font: inherit; scroll-snap-align: start; transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.poster:hover, .poster:focus-visible { transform: scale(1.04); z-index: 2; }
+
+/* Forms */
+.field { width: 100%; box-sizing: border-box; min-height: 48px; padding: 12px 16px; border-radius: 14px; border: 1px solid rgba(242, 237, 228, 0.22); background: rgba(14, 13, 12, 0.35); color: var(--ink); font: inherit; font-size: 16px; }
+.field:focus { border-color: rgba(242, 237, 228, 0.6); outline: none; }
+.field-label { display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 500; color: var(--ink-on-glass); }
+
+/* Motion: one opening moment */
+@keyframes settle { from { transform: scale(1.08); } to { transform: scale(1); } }
+@keyframes drop-in { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: none; } }
+.hero-media { animation: settle 2.4s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.header-in { animation: drop-in 0.9s ease 0.4s both; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-media, .header-in { animation: none; }
+  .poster, .btn { transition: none; }
+  .poster:hover, .poster:focus-visible { transform: none; }
 }
 
-/* Trajan Pro 3 Font Utility */
-.font-trajan {
-  font-family: "Trajan Pro 3", serif;
-}
-
-@theme {
-  /* Define the animation name and properties */
-  --animate-marquee: marquee 30s linear infinite;
-
-  /* Define the keyframes directly inside @theme */
-  @keyframes marquee {
-    from {
-      transform: translateX(0);
-    }
-    to {
-      transform: translateX(-50%);
-    }
-  }
 }

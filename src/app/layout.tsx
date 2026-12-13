@@ -1,36 +1,18 @@
 import type { Metadata } from "next";
+import "@fontsource-variable/inter";
 import "./globals.css";
-import { Quicksand, Playfair_Display } from "next/font/google";
-import Navbar from "@/components/navbar";
-
-const quicksand = Quicksand({
-  variable: "--font-quicksand",
-  subsets: ["latin"],
-});
-
-const playfairDisplay = Playfair_Display({
-  variable: "--font-playfair-display",
-  subsets: ["latin"],
-});
 
 export const metadata: Metadata = {
-  title: "Tru Studio",
-  description: "Everything starts with a story",
+  metadataBase: new URL("https://www.thetrustudio.com"),
+  title: { default: "Tru Studio · Everything starts with a story", template: "%s · Tru Studio" },
+  description: "Wedding, brand, documentary and live films, made in Lagos and filmed wherever the story is.",
+  openGraph: { images: ["/stills/hero.jpg"], siteName: "Tru Studio" },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body
-        className={`${quicksand.variable} ${playfairDisplay.variable} antialiased`}
-      >
-        <Navbar />
-        {children}
-      </body>
+      <body>{children}</body>
     </html>
   );
 }
