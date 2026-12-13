@@ -1,7 +1,13 @@
 "use client";
 
-/** Plays a film link: YouTube, Vimeo or a direct video file. */
+import { useEffect } from "react";
+
+/** Plays a film link: YouTube, Vimeo or a direct video file. While it is open, the site music steps aside. */
 export default function FilmPlayer({ url, title }: { url: string; title: string }) {
+  useEffect(() => {
+    window.dispatchEvent(new Event("ts-film-open"));
+    return () => { window.dispatchEvent(new Event("ts-film-close")); };
+  }, []);
   const yt = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{11})/);
   const vimeo = url.match(/vimeo\.com\/(?:video\/)?(\d+)/);
   const frame = (src: string) => (

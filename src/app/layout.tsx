@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import "@fontsource-variable/inter";
 import "./globals.css";
+import SiteSound from "@/components/SiteSound";
+import { getContent } from "@/lib/content";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.thetrustudio.com"),
@@ -9,10 +11,19 @@ export const metadata: Metadata = {
   openGraph: { images: ["/stills/hero.jpg"], siteName: "Tru Studio" },
 };
 
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  const { mixes } = await getContent();
+  // Lighter files first, so visitors on mobile data start on an MP3 rather than a WAV
+  const tunes = mixes
+    .filter((m) => m.audio_url)
+    .map((m) => ({ title: m.title, url: m.audio_url as string }))
+    .sort((a, b) => Number(/\.wav(\?|$)/i.test(a.url)) - Number(/\.wav(\?|$)/i.test(b.url)));
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        {children}
+        <SiteSound tunes={tunes} />
+      </body>
     </html>
   );
 }
