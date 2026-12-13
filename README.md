@@ -14,7 +14,7 @@ Old addresses (`/weddings`, `/livestreams`, `/about`, `/contact`) redirect to wh
 
 Content is managed in the Tru Studio dashboard (Tru Studio Bot) on its **Website** page.
 
-- **Films and mixes**: the site reads `DASHBOARD_URL/api/public/website` (refreshed every 5 minutes). Only films that are published and have the client's OK appear. Until anything is published, the site shows a few built-in films so it's never empty.
+- **Films and mixes**: the site reads `DASHBOARD_URL/api/public/website` (https://app.thetrustudio.com) (refreshed every 5 minutes). Only films that are published and have the client's OK appear. Until anything is published, the site shows a few built-in films so it's never empty.
 - **Reviews and price**: approved public testimonials and the lowest wedding package price come from the same feed.
 - **Enquiries**: the form posts to this site's `/api/enquire`, which forwards to the dashboard's inquiry form. Enquiries land in Bookings → Inquiries with the usual instant reply email.
 
