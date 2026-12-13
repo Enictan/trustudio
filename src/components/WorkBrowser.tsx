@@ -115,7 +115,7 @@ export default function WorkBrowser({ films, initialFilm }: { films: Film[]; ini
                 <h2 style={{ margin: 0, fontWeight: 600, fontSize: "clamp(30px, 3.6vw, 46px)", lineHeight: 1.02, letterSpacing: "-0.035em" }}>{open.title}</h2>
                 <p style={{ margin: 0, fontSize: 15, color: "var(--ink-soft)" }}>{metaLine(open)}</p>
                 {open.story && <p style={{ margin: 0, fontSize: 17, lineHeight: 1.65, color: "var(--ink-on-glass)" }}>{open.story}</p>}
-                <Link href="/#enquire" className="btn btn-solid" style={{ alignSelf: "flex-start", marginTop: 8 }}>Enquire about a film like this</Link>
+                <Link href="/enquire" className="btn btn-solid" style={{ alignSelf: "flex-start", marginTop: 8 }}>Enquire about a film like this</Link>
               </div>
               {(open.crew || open.planner) && (
                 <dl style={{ flex: "1 1 200px", minWidth: 0, margin: 0, display: "grid", gridTemplateColumns: "auto 1fr", gap: "10px 16px", fontSize: 15, lineHeight: 1.5, alignContent: "start" }}>

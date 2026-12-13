@@ -1,0 +1,100 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { Header } from "@/components/Chrome";
+import SiteFooter from "@/components/SiteFooter";
+import { FilmPanel, FilmRow, HowItWorks, Questions, Reviews } from "@/components/Sections";
+import { getContent, whatsappLink } from "@/lib/content";
+
+export const metadata: Metadata = {
+  title: "Wedding films",
+  description: "Yoruba, Igbo, Hausa and white wedding films by Tru Studio, at home and abroad.",
+  openGraph: { images: ["/stills/s5.jpg"] },
+};
+export const revalidate = 60;
+
+export default async function WeddingsPage() {
+  const { films, testimonials, contact } = await getContent();
+  const weddings = films.filter((f) => f.category === "wedding");
+  const lead = weddings.find((f) => f.featured) ?? weddings[0];
+  const more = weddings.filter((f) => f !== lead).slice(0, 4);
+  const planners = [...new Set(weddings.map((f) => f.planner).filter(Boolean) as string[])].slice(0, 6);
+  const wa = whatsappLink(contact.phone, "Hi Tru Studio, I'd like to check a wedding date.");
+
+  return (
+    <>
+      <Header current="services" />
+      <main>
+        <section className="photo-hero">
+          <img src="/stills/s5.jpg" alt="A bride at a window in her gown" className="cover hero-media" style={{ objectPosition: "40% 35%" }} />
+          <div className="scrim-side" aria-hidden="true" style={{ position: "absolute", inset: 0, background: "linear-gradient(270deg, rgba(14,13,12,0.86) 0%, rgba(14,13,12,0.62) 36%, rgba(14,13,12,0) 64%), linear-gradient(180deg, rgba(14,13,12,0.6) 0%, rgba(14,13,12,0) 20%, rgba(14,13,12,0) 62%, rgba(14,13,12,0.85) 100%)" }} />
+          <div className="photo-hero-copy hero-right" style={{ alignSelf: "flex-end", width: "min(620px, 100%)", boxSizing: "content-box" }}>
+            <p style={{ margin: 0, fontSize: 15, color: "var(--ink-on-glass)" }}>Wedding films, wherever you are</p>
+            <h1 className="h-mega">The day, as it felt.</h1>
+            <p className="lead" style={{ maxWidth: "40ch" }}>Yoruba, Igbo, Hausa and white weddings, filmed by a small crew that gets to know your families first.</p>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
+              <Link href="/enquire?type=wedding" className="btn btn-solid" style={{ minHeight: 52, padding: "0 26px", fontSize: 16 }}>Check your date</Link>
+              <Link href="#film" className="btn btn-glass glass" style={{ minHeight: 52, fontSize: 16 }}>Watch a film</Link>
+            </div>
+          </div>
+        </section>
+
+        {planners.length >= 2 && (
+          <section aria-label="Planners" style={{ padding: "36px var(--gutter)", borderTop: "1px solid var(--hairline)", borderBottom: "1px solid var(--hairline)", display: "flex", flexWrap: "wrap", gap: "16px 48px", alignItems: "center", justifyContent: "space-between" }}>
+            <span style={{ fontSize: 14, color: "var(--muted)" }}>Planners we work with</span>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: "12px 48px", fontSize: 19, fontWeight: 500, color: "var(--stone)" }}>
+              {planners.map((p) => <span key={p}>{p}</span>)}
+            </div>
+          </section>
+        )}
+
+        {lead && (
+          <section id="film" className="pad sec" style={{ scrollMarginTop: 80 }}>
+            <FilmPanel film={lead} eyebrow={`Featured wedding${lead.city ? ` · ${lead.city}` : ""}${lead.year ? `, ${lead.year}` : ""}`}>
+              <FilmRow title="More wedding films" films={more} moreHref="/work#wedding" moreLabel="See all wedding films" />
+            </FilmPanel>
+          </section>
+        )}
+
+        <HowItWorks
+          title="How it works"
+          steps={[
+            { title: "Enquire", text: "Tell us your date. We reply on WhatsApp within a working day." },
+            { title: "Book", text: "Proposal and contract together. A deposit holds the date." },
+            { title: "Plan together", text: "Check-ins on your people, traditions and songs." },
+            { title: "The day", text: "A calm crew that knows the running order." },
+            { title: "Your films", text: "Recap first, then the full film, on your private page." },
+          ]}
+        />
+
+        <Reviews testimonials={testimonials} />
+
+        <Questions
+          title="Questions"
+          items={[
+            { q: "How far ahead should we book?", a: "As soon as you have a date. December and Easter weekends go first, and we film at most two weddings a day." },
+            { q: "Do you travel for weddings?", a: "Yes, wherever you are, at home and abroad. Travel and accommodation are added to your proposal." },
+            { q: "When will we get our films?", a: "Your recap film arrives first, then the full film, on your own private film page. Your proposal confirms the delivery dates." },
+            { q: "How do we secure our date?", a: "Accept your proposal and contract, then a deposit holds the date. Your contract sets out when the balance is due." },
+            { q: "Can you film both our traditional and white weddings?", a: "Yes. We can cover both days, with a recap for each and one full film that tells the whole story." },
+            { q: "Can we choose the music?", a: "Tell us the songs your families love. Our editors build your film’s sound around them, and you can hear past mixes on our Sound page." },
+          ]}
+        />
+
+        <section id="date" className="date-split" style={{ marginTop: 160, display: "grid", gridTemplateColumns: "7fr 5fr", minHeight: 560, scrollMarginTop: 80 }}>
+          <div style={{ position: "relative", overflow: "hidden" }}>
+            <img src="/stills/s47.jpg" alt="A couple in red aso-oke laughing" className="cover" loading="lazy" />
+          </div>
+          <div style={{ background: "var(--surface)", padding: "64px var(--gutter)", display: "flex", flexDirection: "column", justifyContent: "center", gap: 24 }}>
+            <h2 className="h-display" style={{ fontSize: "clamp(36px, 3.8vw, 60px)" }}>Is your date still free?</h2>
+            <p style={{ margin: 0, maxWidth: "36ch", fontSize: 17, lineHeight: 1.6, color: "var(--ink-soft)" }}>We film two weddings a day at most. We reply on WhatsApp within a working day.</p>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
+              <Link href="/enquire?type=wedding" className="btn btn-solid" style={{ minHeight: 52, padding: "0 26px", fontSize: 16 }}>Check your date</Link>
+              {wa && <a href={wa} className="btn btn-outline" style={{ minHeight: 52, fontSize: 16 }}>WhatsApp us</a>}
+            </div>
+          </div>
+        </section>
+      </main>
+      <SiteFooter />
+    </>
+  );
+}

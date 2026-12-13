@@ -14,7 +14,8 @@ const KINDS = [
   { value: "other", label: "A documentary or something else" },
 ];
 
-export default function EnquiryForm() {
+export default function EnquiryForm({ defaultType }: { defaultType?: string }) {
+  const initialType = KINDS.some((k) => k.value === defaultType) ? defaultType : "wedding";
   const [state, setState] = useState<"idle" | "sending" | "sent">("idle");
   const [error, setError] = useState<string | null>(null);
 
@@ -47,7 +48,7 @@ export default function EnquiryForm() {
       <label className="field-label">WhatsApp number<input className="field" name="phone" type="tel" autoComplete="tel" inputMode="tel" required /></label>
       <label className="field-label">Email (optional)<input className="field" name="email" type="email" autoComplete="email" /></label>
       <label className="field-label">What are we filming?
-        <select className="field" name="event_type" defaultValue="wedding">
+        <select className="field" name="event_type" defaultValue={initialType}>
           {KINDS.map((k) => <option key={k.value} value={k.value} style={{ background: "#161513" }}>{k.label}</option>)}
         </select>
       </label>

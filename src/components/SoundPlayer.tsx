@@ -125,7 +125,7 @@ export default function SoundPlayer({ tracks }: { tracks: Track[] }) {
             </li>
           ))}
         </ul>
-        <Link href="/#enquire" className="btn btn-outline" style={{ alignSelf: "flex-start", marginTop: 24 }}>Want a sound made for your day?</Link>
+        <Link href="/enquire" className="btn btn-outline" style={{ alignSelf: "flex-start", marginTop: 24 }}>Want a sound made for your day?</Link>
       </section>
     </>
   );

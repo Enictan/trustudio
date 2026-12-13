@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import SiteHeader from "@/components/SiteHeader";
+import { Header } from "@/components/Chrome";
 import SiteFooter from "@/components/SiteFooter";
 import SoundPlayer from "@/components/SoundPlayer";
-import { getContent, whatsappLink } from "@/lib/content";
+import { getContent } from "@/lib/content";
 
 export const metadata: Metadata = { title: "Sound", description: "Original mixes from the Tru Studio edit suite." };
 export const revalidate = 60;
 
 export default async function SoundPage() {
-  const { mixes, films, contact } = await getContent();
+  const { mixes, films } = await getContent();
   const tracks = mixes
     .filter((m) => m.audio_url)
     .map((m) => {
@@ -20,7 +20,7 @@ export default async function SoundPage() {
   return (
     <>
     <div style={{ position: "relative", overflow: "hidden", minHeight: "100svh" }}>
-      <SiteHeader current="sound" overlay={false} whatsapp={whatsappLink(contact.phone)} instagram={contact.instagram} />
+      <Header current="sound" overlay={false} />
       <section style={{ position: "relative", zIndex: 1, maxWidth: 1100, margin: "0 auto", padding: "72px var(--gutter) 48px", display: "flex", flexWrap: "wrap", gap: "20px 56px", justifyContent: "space-between", alignItems: "flex-end" }}>
         <h1 className="h-page" style={{ maxWidth: "9ch" }}>Sound from the edit suite.</h1>
         <p className="lead" style={{ maxWidth: "36ch", fontSize: 17 }}>Original mixes our editors build for Tru Studio films. Each one was made for a real day, then kept.</p>
@@ -57,7 +57,7 @@ export default async function SoundPage() {
                 <span key={m} style={{ flex: "0 0 auto", minHeight: 40, padding: "0 18px", borderRadius: 999, display: "inline-flex", alignItems: "center", fontSize: 14, fontWeight: 500 }}>{m}</span>
               ))}
             </div>
-            <Link href="/#enquire" className="btn btn-solid">Ask about a sound for your day</Link>
+            <Link href="/enquire" className="btn btn-solid">Ask about a sound for your day</Link>
           </section>
         </>
       )}
