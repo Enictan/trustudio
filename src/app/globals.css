@@ -482,6 +482,7 @@ body::before {
 
 /* ── Careers ─────────────────────────────────────────────────────────── */
 .careers-hero { padding-top: 56px; display: flex; flex-direction: column; gap: 16px; }
+.careers-title { white-space: nowrap; }
 .careers-empty { padding: 28px; border-radius: 18px; display: flex; flex-wrap: wrap; gap: 20px 32px; align-items: center; justify-content: space-between; }
 .jobs { display: flex; flex-direction: column; gap: 18px; }
 .tab-n { margin-left: 4px; opacity: 0.6; font-variant-numeric: tabular-nums; }
@@ -509,6 +510,7 @@ body::before {
 .job-apply .enq-grid { gap: 14px 12px; }
 @media (max-width: 900px) {
   .careers-hero { padding-top: 32px; }
+  .careers-title { font-size: min(8.4vw, 52px); }
   .job-row { grid-template-columns: minmax(0, 1fr) 18px; padding: 16px 18px; }
   .job-side { grid-column: 1 / 2; align-items: flex-start; text-align: left; flex-direction: row; flex-wrap: wrap; gap: 4px 14px; }
   .job-arrow { grid-row: 1; grid-column: 2; }

@@ -19,7 +19,7 @@ export default async function CareersPage() {
       <Header overlay={false} />
       <main>
         <section className="pad careers-hero">
-          <h1 className="h-mega" style={{ maxWidth: "12ch" }}>Make films with us.</h1>
+          <h1 className="h-mega careers-title">Make films with us.</h1>
           <p className="lead" style={{ maxWidth: "46ch", color: "var(--ink-soft)" }}>
             We’re always glad to meet editors, shooters, sound people and producers who care about the craft. Internships, full-time roles, freelance work and one-off gigs are all posted here.
           </p>
