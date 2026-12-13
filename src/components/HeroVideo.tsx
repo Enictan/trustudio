@@ -17,6 +17,6 @@ export default function HeroVideo({ src, poster, alt }: { src: string; poster: s
     }
   }, []);
   return (
-    <video ref={ref} className="cover hero-media" src={src} poster={poster} muted loop playsInline autoPlay preload="metadata" aria-label={alt} style={{ objectPosition: "50% 45%" }} />
+    <video ref={ref} className="cover hero-media fade-bottom" src={src} poster={poster} muted loop playsInline autoPlay preload="metadata" aria-label={alt} style={{ objectPosition: "50% 45%" }} />
   );
 }

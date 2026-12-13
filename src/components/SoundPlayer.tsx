@@ -60,8 +60,7 @@ export default function SoundPlayer({ tracks }: { tracks: Track[] }) {
         onTimeUpdate={(e) => setTime(e.currentTarget.currentTime)} onLoadedMetadata={(e) => setDur(e.currentTarget.duration)}
         onEnded={() => (sel < tracks.length - 1 ? pick(sel + 1) : setPlaying(false))} />
 
-      <img src={cur.cover ?? "/stills/s23.jpg"} alt="" aria-hidden="true" style={{ position: "absolute", top: -120, left: -120, width: "calc(100% + 240px)", height: 1300, objectFit: "cover", filter: "blur(90px) saturate(1.3)", opacity: 0.35, zIndex: 0, transition: "opacity .6s ease" }} />
-      <div aria-hidden="true" style={{ position: "absolute", top: 700, left: 0, right: 0, height: 600, background: "linear-gradient(180deg, rgba(14,13,12,0) 0%, #0E0D0C 100%)", zIndex: 0 }} />
+      <img src={cur.cover ?? "/stills/s23.jpg"} alt="" aria-hidden="true" style={{ position: "absolute", top: -120, left: -120, width: "calc(100% + 240px)", height: 1300, objectFit: "cover", filter: "blur(90px) saturate(1.3)", opacity: 0.35, zIndex: 0, WebkitMaskImage: "radial-gradient(60% 55% at 50% 35%, #000 30%, transparent 100%)", maskImage: "radial-gradient(60% 55% at 50% 35%, #000 30%, transparent 100%)", transition: "opacity .6s ease" }} />
 
       <section style={{ position: "relative", maxWidth: 1100, margin: "0 auto", padding: "0 var(--gutter) 40px" }}>
         <div className="glass" style={{ borderRadius: 32, padding: 24, display: "flex", flexDirection: "column", gap: 22 }}>

@@ -18,7 +18,7 @@ export function FilmPanel({ film, eyebrow, footer, children }: { film: Film; eye
     film.year && ["Year", String(film.year)],
   ].filter(Boolean) as [string, string][];
   return (
-    <article aria-label={film.title} style={{ borderRadius: 16, overflow: "hidden", background: "var(--surface)", border: "1px solid var(--hairline)" }}>
+    <article aria-label={film.title} className="glass-soft" style={{ borderRadius: 18, overflow: "hidden" }}>
       <div className="film-frame">
         {film.poster_url && <img src={film.poster_url} alt={`Still from ${film.title}`} className="cover" />}
         <div className="film-scrim" aria-hidden="true" />
@@ -48,7 +48,7 @@ export function FilmPanel({ film, eyebrow, footer, children }: { film: Film; eye
 export function FilmRow({ title, films, moreHref, moreLabel }: { title: string; films: Film[]; moreHref: string; moreLabel: string }) {
   if (!films.length) return null;
   return (
-    <div style={{ padding: "24px 20px", borderTop: "1px solid var(--hairline)", display: "flex", flexDirection: "column", gap: 16 }}>
+    <div style={{ padding: "22px 20px", borderTop: "1px solid var(--line-soft)", display: "flex", flexDirection: "column", gap: 16 }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "0 4px", gap: 16 }}>
         <span style={{ fontSize: 17, fontWeight: 500 }}>{title}</span>
         <Link href={moreHref} style={{ fontSize: 14, color: "var(--ink-soft)", textDecoration: "underline", textUnderlineOffset: 4, minHeight: 44, display: "inline-flex", alignItems: "center" }}>{moreLabel}</Link>
@@ -113,7 +113,7 @@ export function Reviews({ testimonials, stats }: { testimonials: Testimonial[]; 
         <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
           <h2 className="h-display">Reviews</h2>
           {stats && stats.length > 0 && (
-            <div style={{ display: "flex", flexWrap: "wrap", gap: "16px 48px", paddingTop: 20, borderTop: "1px solid var(--hairline)" }}>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: "16px 48px", paddingTop: 20, borderTop: "1px solid var(--line-soft)" }}>
               {stats.map((s) => (
                 <div key={s.label}><div style={{ fontSize: 32, fontWeight: 300, letterSpacing: "-0.03em" }}>{s.value}</div><div style={{ fontSize: 14, color: "var(--muted)" }}>{s.label}</div></div>
               ))}
@@ -128,7 +128,7 @@ export function Reviews({ testimonials, stats }: { testimonials: Testimonial[]; 
       {rest.length > 0 && (
         <div className="grid-3">
           {rest.map((t, i) => (
-            <figure key={i} style={{ margin: 0, padding: "22px 0", borderTop: "1px solid var(--hairline)", display: "flex", flexDirection: "column", gap: 16 }}>
+            <figure key={i} style={{ margin: 0, padding: "22px 0", borderTop: "1px solid var(--line-soft)", display: "flex", flexDirection: "column", gap: 16 }}>
               <Stars />
               <blockquote style={{ margin: 0, fontSize: 17, lineHeight: 1.6, color: "var(--ink-on-glass)" }}>“{t.quote}”</blockquote>
               <figcaption style={{ fontSize: 14 }}><span style={{ display: "block", fontWeight: 500 }}>{t.name}</span>{t.event_label && <span style={{ color: "var(--stone)" }}>{t.event_label}</span>}</figcaption>
@@ -147,7 +147,7 @@ export function Questions({ id = "questions", title, items }: { id?: string; tit
     <section id={id} className="pad sec" style={{ scrollMarginTop: 80 }}>
       <div className="split-2">
         <h2 className="h-display">{title}</h2>
-        <div className="faq" style={{ borderTop: "1px solid var(--ink)" }}>
+        <div className="faq glass-soft">
           {items.map((it, i) => (
             <details key={it.q} open={i === 0}>
               <summary>
@@ -168,8 +168,8 @@ export function PhotoBand({ id, img, alt, children, side = "right", imgPos = "40
   const dir = side === "right" ? "270deg" : "90deg";
   return (
     <section id={id} className="enq-band" style={{ position: "relative", marginTop: 112, minHeight, overflow: "hidden", display: "flex", alignItems: "center", justifyContent: side === "right" ? "flex-end" : "flex-start", scrollMarginTop: 80 }}>
-      <img src={img} alt={alt} className={narrowImg ? "side-img" : undefined} style={{ position: "absolute", top: 0, [side === "right" ? "left" : "right"]: 0, width: narrowImg ? "78%" : "100%", height: "100%", objectFit: "cover", objectPosition: imgPos }} loading="lazy" />
-      <div className="scrim-side" aria-hidden="true" style={{ position: "absolute", inset: 0, background: `linear-gradient(${dir}, #0E0D0C 0%, #0E0D0C ${narrowImg ? 22 : 0}%, rgba(14,13,12,0.75) ${narrowImg ? 38 : 36}%, rgba(14,13,12,0) ${narrowImg ? 62 : 64}%), linear-gradient(180deg, #0E0D0C 0%, rgba(14,13,12,0) 22%, rgba(14,13,12,0) 74%, #0E0D0C 100%)` }} />
+      <img src={img} alt={alt} className={narrowImg ? "side-img band-img" : "band-img"} style={{ position: "absolute", top: 0, [side === "right" ? "left" : "right"]: 0, width: narrowImg ? "78%" : "100%", height: "100%", objectFit: "cover", objectPosition: imgPos }} loading="lazy" />
+      <div className="scrim-side" aria-hidden="true" style={{ position: "absolute", inset: 0, background: `linear-gradient(${dir}, rgba(14,13,12,0.55) 0%, rgba(14,13,12,0.25) 35%, rgba(14,13,12,0) 60%)` }} />
       <div className="hero-right" style={{ position: "relative", width: "min(560px, 100%)", boxSizing: "content-box", padding: "88px var(--gutter)", display: "flex", flexDirection: "column", gap: 18 }}>
         {children}
       </div>

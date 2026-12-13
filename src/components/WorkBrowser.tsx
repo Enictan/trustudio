@@ -47,8 +47,8 @@ export default function WorkBrowser({ films, initialFilm }: { films: Film[]; ini
     <>
       {featured && (
         <section style={{ position: "relative", height: "86svh", minHeight: 600, overflow: "hidden" }}>
-          {featured.poster_url && <img src={featured.poster_url} alt={`Still from ${featured.title}`} className="cover hero-media" />}
-          <div aria-hidden="true" style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(14,13,12,0.7) 0%, rgba(14,13,12,0) 28%, rgba(14,13,12,0) 55%, #0E0D0C 100%)" }} />
+          {featured.poster_url && <img src={featured.poster_url} alt={`Still from ${featured.title}`} className="cover hero-media fade-bottom" />}
+          <div aria-hidden="true" style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(14,13,12,0.7) 0%, rgba(14,13,12,0) 28%)" }} />
           <span className="scrim-left" />
           <div style={{ position: "absolute", left: "var(--gutter)", bottom: 72, width: "min(500px, calc(100% - 8vw))", display: "flex", flexDirection: "column", gap: 14 }}>
             <span style={{ fontSize: 14, fontWeight: 500, color: "var(--ink-on-glass)" }}>New film</span>

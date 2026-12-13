@@ -26,8 +26,8 @@ export default async function WeddingsPage() {
       <Header current="services" />
       <main>
         <section className="photo-hero">
-          <img src="/stills/s5.jpg" alt="A bride at a window in her gown" className="cover hero-media" style={{ objectPosition: "40% 35%" }} />
-          <div className="scrim-side" aria-hidden="true" style={{ position: "absolute", inset: 0, background: "linear-gradient(270deg, rgba(14,13,12,0.86) 0%, rgba(14,13,12,0.62) 36%, rgba(14,13,12,0) 64%), linear-gradient(180deg, rgba(14,13,12,0.6) 0%, rgba(14,13,12,0) 20%, rgba(14,13,12,0) 62%, rgba(14,13,12,0.85) 100%)" }} />
+          <img src="/stills/s5.jpg" alt="A bride at a window in her gown" className="cover hero-media fade-bottom" style={{ objectPosition: "40% 35%" }} />
+          <div className="scrim-side" aria-hidden="true" style={{ position: "absolute", inset: 0, background: "linear-gradient(270deg, rgba(14,13,12,0.86) 0%, rgba(14,13,12,0.62) 36%, rgba(14,13,12,0) 64%), linear-gradient(180deg, rgba(14,13,12,0.6) 0%, rgba(14,13,12,0) 20%, rgba(14,13,12,0) 62%, rgba(14,13,12,0.35) 100%)" }} />
           <div className="photo-hero-copy hero-right" style={{ alignSelf: "flex-end", width: "min(620px, 100%)", boxSizing: "content-box" }}>
             <p style={{ margin: 0, fontSize: 15, color: "var(--ink-on-glass)" }}>Wedding films, wherever you are</p>
             <h1 className="h-mega">The day, as it felt.</h1>
@@ -40,7 +40,7 @@ export default async function WeddingsPage() {
         </section>
 
         {planners.length >= 2 && (
-          <section aria-label="Planners" style={{ padding: "36px var(--gutter)", borderTop: "1px solid var(--hairline)", borderBottom: "1px solid var(--hairline)", display: "flex", flexWrap: "wrap", gap: "16px 48px", alignItems: "center", justifyContent: "space-between" }}>
+          <section aria-label="Planners" style={{ padding: "36px var(--gutter)", display: "flex", flexWrap: "wrap", gap: "16px 48px", alignItems: "center", justifyContent: "space-between" }}>
             <span style={{ fontSize: 14, color: "var(--muted)" }}>Planners we work with</span>
             <div style={{ display: "flex", flexWrap: "wrap", gap: "12px 48px", fontSize: 19, fontWeight: 500, color: "var(--stone)" }}>
               {planners.map((p) => <span key={p}>{p}</span>)}
@@ -82,10 +82,10 @@ export default async function WeddingsPage() {
         />
 
         <section id="date" className="date-split" style={{ marginTop: 112, display: "grid", gridTemplateColumns: "7fr 5fr", minHeight: 420, scrollMarginTop: 80 }}>
-          <div style={{ position: "relative", overflow: "hidden" }}>
+          <div className="date-img" style={{ position: "relative", overflow: "hidden" }}>
             <img src="/stills/s47.jpg" alt="A couple in red aso-oke laughing" className="cover" loading="lazy" />
           </div>
-          <div style={{ background: "var(--surface)", padding: "64px var(--gutter)", display: "flex", flexDirection: "column", justifyContent: "center", gap: 24 }}>
+          <div className="glass-soft date-panel" style={{ padding: "56px var(--gutter)", display: "flex", flexDirection: "column", justifyContent: "center", gap: 24 }}>
             <h2 className="h-display" style={{ fontSize: "clamp(28px, 3vw, 44px)" }}>Is your date still free?</h2>
             <p style={{ margin: 0, maxWidth: "36ch", fontSize: 17, lineHeight: 1.6, color: "var(--ink-soft)" }}>We film two weddings a day at most. We reply on WhatsApp within a working day.</p>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>

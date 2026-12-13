@@ -30,7 +30,7 @@ export default async function Home() {
       <main>
         <section className="photo-hero">
           <HeroVideo src="/reel-loop.mp4" poster="/stills/hero.jpg" alt="Moments from Tru Studio films" />
-          <div className="scrim-side" aria-hidden="true" style={{ position: "absolute", inset: 0, background: "linear-gradient(90deg, rgba(14,13,12,0.8) 0%, rgba(14,13,12,0.4) 40%, rgba(14,13,12,0) 65%), linear-gradient(180deg, rgba(14,13,12,0.6) 0%, rgba(14,13,12,0) 20%, rgba(14,13,12,0) 60%, rgba(14,13,12,0.9) 100%)" }} />
+          <div className="scrim-side" aria-hidden="true" style={{ position: "absolute", inset: 0, background: "linear-gradient(90deg, rgba(14,13,12,0.8) 0%, rgba(14,13,12,0.4) 40%, rgba(14,13,12,0) 65%), linear-gradient(180deg, rgba(14,13,12,0.6) 0%, rgba(14,13,12,0) 20%, rgba(14,13,12,0) 60%, rgba(14,13,12,0.35) 100%)" }} />
           <div className="photo-hero-copy" style={{ maxWidth: 760 }}>
             <p style={{ margin: 0, fontSize: 15, color: "var(--ink-on-glass)" }}>Film and sound studio · Filming worldwide</p>
             <h1 className="h-mega">Everything starts with a story.</h1>
@@ -48,7 +48,7 @@ export default async function Home() {
         </section>
 
         {CLIENTS.length > 0 && (
-          <section aria-label="Clients" className="pad" style={{ padding: "36px var(--gutter)", borderBottom: "1px solid var(--hairline)", display: "flex", flexWrap: "wrap", gap: "16px 48px", alignItems: "center", justifyContent: "space-between" }}>
+          <section aria-label="Clients" className="pad" style={{ padding: "36px var(--gutter)", display: "flex", flexWrap: "wrap", gap: "16px 48px", alignItems: "center", justifyContent: "space-between" }}>
             <span style={{ fontSize: 14, color: "var(--muted)" }}>Trusted by brands, planners and families</span>
             <div style={{ display: "flex", flexWrap: "wrap", gap: "12px 44px", fontSize: 19, fontWeight: 500, letterSpacing: "-0.01em", color: "var(--stone)" }}>
               {CLIENTS.map((c) => <span key={c}>{c}</span>)}
@@ -72,7 +72,7 @@ export default async function Home() {
                 </span>
               </Link>
             ))}
-            <Link href="/sound" style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", gap: 20, minHeight: 250, padding: 20, background: "radial-gradient(120% 90% at 80% 0%, #2B2620 0%, #161513 60%)", border: "1px solid var(--hairline)" }}>
+            <Link href="/sound" className="glass-soft" style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", gap: 20, minHeight: 250, padding: 20 }}>
               <span aria-hidden="true" style={{ display: "flex", alignItems: "flex-end", gap: 4, height: 72 }}>
                 {BARS.map((h, i) => <i key={i} style={{ width: 4, height: `${h}%`, borderRadius: 2, background: i < 8 ? "var(--ink)" : "#6E685F" }} />)}
               </span>
@@ -87,7 +87,7 @@ export default async function Home() {
         <RecentWork films={films} />
 
         <section className="pad sec">
-          <div className="split-2" style={{ alignItems: "center", borderRadius: 16, border: "1px solid var(--hairline)", background: "radial-gradient(90% 120% at 100% 0%, #2B2620 0%, #161513 55%)", padding: "clamp(24px, 4vw, 56px)" }}>
+          <div className="split-2 glass-soft" style={{ alignItems: "center", borderRadius: 18, padding: "clamp(24px, 4vw, 56px)" }}>
             <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
               <span style={{ fontSize: 14, color: "var(--muted)" }}>From the sound room</span>
               <h2 className="h-display" style={{ fontSize: "clamp(28px, 3vw, 44px)" }}>Every film gets its own sound.</h2>
@@ -97,7 +97,7 @@ export default async function Home() {
             {tracks.length > 0 && (
               <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
                 {tracks.map((t, i) => (
-                  <Link key={t.id} href="/sound" className={i === 0 ? "glass" : undefined} style={{ borderRadius: 14, padding: "14px 16px", display: "flex", alignItems: "center", gap: 14, border: i === 0 ? undefined : "1px solid var(--hairline)" }}>
+                  <Link key={t.id} href="/sound" className={i === 0 ? "glass" : undefined} style={{ borderRadius: 14, padding: "14px 16px", display: "flex", alignItems: "center", gap: 14, border: i === 0 ? undefined : "1px solid var(--line-soft)" }}>
                     <span style={{ width: 44, height: 44, flex: "0 0 auto", borderRadius: 22, background: i === 0 ? "var(--ink)" : "transparent", border: i === 0 ? 0 : "1px solid rgba(242,237,228,0.3)", display: "inline-flex", alignItems: "center", justifyContent: "center" }}>
                       <svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><path d="M1 .5l10.5 6.5-10.5 6.5z" fill={i === 0 ? "#0E0D0C" : "#F2EDE4"} /></svg>
                     </span>

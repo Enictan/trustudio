@@ -10,7 +10,7 @@ export default async function SiteFooter() {
   const studio = GROUPS[2].items.filter((i) => i.href !== "/enquire").map((i) => ({ ...i, label: i.label.replace("About Tru Studio", "About") }));
 
   return (
-    <footer style={{ borderTop: "1px solid var(--hairline)" }}>
+    <footer className="site-foot">
       <div className="wrap" style={{ padding: "48px var(--gutter) 32px" }}>
         <div className="foot-grid">
           <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
@@ -29,7 +29,7 @@ export default async function SiteFooter() {
             <Link className="foot-link" href="/enquire">Enquiry form</Link>
           </div>
         </div>
-        <div style={{ marginTop: 40, paddingTop: 20, borderTop: "1px solid var(--hairline)", display: "flex", flexWrap: "wrap", gap: "12px 32px", justifyContent: "space-between", fontSize: 13, color: "var(--stone)" }}>
+        <div style={{ marginTop: 40, paddingTop: 20, borderTop: "1px solid var(--line-soft)", display: "flex", flexWrap: "wrap", gap: "12px 32px", justifyContent: "space-between", fontSize: 13, color: "var(--stone)" }}>
           <span>© {new Date().getFullYear()} The Tru Studio, RC 8545211</span>
           <span>Filming worldwide.</span>
         </div>

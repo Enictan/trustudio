@@ -22,15 +22,14 @@ export default async function SoundPage() {
     <div style={{ position: "relative", overflow: "hidden", minHeight: "100svh" }}>
       <Header current="sound" overlay={false} />
       <section style={{ position: "relative", zIndex: 1, maxWidth: 1100, margin: "0 auto", padding: "72px var(--gutter) 48px", display: "flex", flexWrap: "wrap", gap: "20px 56px", justifyContent: "space-between", alignItems: "flex-end" }}>
-        <h1 className="h-page" style={{ maxWidth: "9ch" }}>Sound from the edit suite.</h1>
+        <h1 className="h-mega" style={{ maxWidth: "10ch" }}>Sound from the edit suite.</h1>
         <p className="lead" style={{ maxWidth: "36ch", fontSize: 17 }}>Original mixes our editors build for Tru Studio films. Each one was made for a real day, then kept.</p>
       </section>
       {tracks.length ? (
         <SoundPlayer tracks={tracks} />
       ) : (
         <>
-          <img src="/stills/s23.jpg" alt="" aria-hidden="true" style={{ position: "absolute", top: -120, left: -120, width: "calc(100% + 240px)", height: 1300, objectFit: "cover", filter: "blur(90px) saturate(1.3)", opacity: 0.35, zIndex: 0 }} />
-          <div aria-hidden="true" style={{ position: "absolute", top: 700, left: 0, right: 0, height: 600, background: "linear-gradient(180deg, rgba(14,13,12,0) 0%, #0E0D0C 100%)", zIndex: 0 }} />
+          <img src="/stills/s23.jpg" alt="" aria-hidden="true" style={{ position: "absolute", top: -120, left: -120, width: "calc(100% + 240px)", height: 1300, objectFit: "cover", filter: "blur(90px) saturate(1.3)", opacity: 0.35, zIndex: 0, WebkitMaskImage: "radial-gradient(60% 55% at 50% 35%, #000 30%, transparent 100%)", maskImage: "radial-gradient(60% 55% at 50% 35%, #000 30%, transparent 100%)" }} />
           <section style={{ position: "relative", zIndex: 1, maxWidth: 1100, margin: "0 auto", padding: "0 var(--gutter) 40px" }}>
             <div className="glass" style={{ borderRadius: 32, padding: 24, display: "flex", flexDirection: "column", gap: 22 }}>
               <div style={{ display: "flex", flexWrap: "wrap", gap: "20px 24px", alignItems: "center" }}>

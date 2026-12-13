@@ -36,7 +36,7 @@ export default function RecentWork({ films }: { films: Film[] }) {
           key={cur.film.id}
           film={cur.film}
           footer={
-            <div style={{ padding: "12px 24px", borderTop: "1px solid var(--hairline)", display: "flex", justifyContent: "flex-end" }}>
+            <div style={{ padding: "12px 24px", borderTop: "1px solid var(--line-soft)", display: "flex", justifyContent: "flex-end" }}>
               <Link href={cur.href} style={{ fontSize: 14, textDecoration: "underline", textUnderlineOffset: 4, minHeight: 44, display: "inline-flex", alignItems: "center" }}>{cur.more}</Link>
             </div>
           }

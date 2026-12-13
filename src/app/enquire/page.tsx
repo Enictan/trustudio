@@ -23,7 +23,7 @@ export default async function EnquirePage({ searchParams }: { searchParams: Prom
             {contact.instagram && <a href={`https://instagram.com/${contact.instagram}`} className="text-link">@{contact.instagram}</a>}
           </p>
         </div>
-        <div className="enq-form">
+        <div className="enq-form glass-soft">
           <EnquiryForm defaultType={sp.type} />
         </div>
       </main>
