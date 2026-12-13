@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { metaLine, type Film, type Testimonial } from "@/lib/content";
+import ReviewCarousel from "@/components/ReviewCarousel";
 
 const PlayDisc = ({ size = 40 }: { size?: number }) => (
   <span style={{ width: size, height: size, flex: "0 0 auto", borderRadius: size / 2, background: "var(--ink)", display: "inline-flex", alignItems: "center", justifyContent: "center" }}>
@@ -94,48 +95,24 @@ export function HowItWorks({ id, title, steps }: { id?: string; title: string; s
   );
 }
 
-const Stars = () => (
-  <span aria-hidden="true" style={{ display: "inline-flex", gap: 2 }}>
-    {Array.from({ length: 5 }).map((_, i) => (
-      <svg key={i} width="14" height="14" viewBox="0 0 14 14"><path d="M7 .8l1.9 4 4.3.5-3.2 3 .9 4.3L7 10.4l-3.9 2.2.9-4.3-3.2-3 4.3-.5z" fill="#F2EDE4" /></svg>
-    ))}
-  </span>
-);
-
 /** Approved testimonials from the dashboard. Hidden when there are none. */
 export function Reviews({ testimonials, stats }: { testimonials: Testimonial[]; stats?: { value: string; label: string }[] }) {
   if (!testimonials.length) return null;
-  const lead = testimonials.find((t) => t.featured) ?? testimonials[0];
-  const rest = testimonials.filter((t) => t !== lead).slice(0, 6);
+  // Featured reviews lead, then the rest in the order the dashboard sends them.
+  const ordered = [...testimonials.filter((t) => t.featured), ...testimonials.filter((t) => !t.featured)];
   return (
-    <section id="reviews" className="pad sec" style={{ scrollMarginTop: 80 }}>
-      <div className="split-2" style={{ alignItems: "end", marginBottom: 44 }}>
-        <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
-          <h2 className="h-display">Reviews</h2>
-          {stats && stats.length > 0 && (
-            <div style={{ display: "flex", flexWrap: "wrap", gap: "16px 48px", paddingTop: 20, borderTop: "1px solid var(--line-soft)" }}>
-              {stats.map((s) => (
-                <div key={s.label}><div style={{ fontSize: 32, fontWeight: 300, letterSpacing: "-0.03em" }}>{s.value}</div><div style={{ fontSize: 14, color: "var(--muted)" }}>{s.label}</div></div>
-              ))}
-            </div>
-          )}
-        </div>
-        <figure style={{ margin: 0, display: "flex", flexDirection: "column", gap: 20 }}>
-          <blockquote style={{ margin: 0, fontSize: "clamp(21px, 2vw, 30px)", lineHeight: 1.3, fontWeight: 300, letterSpacing: "-0.025em" }}>“{lead.quote}”</blockquote>
-          <figcaption style={{ fontSize: 15 }}><span style={{ display: "block", fontWeight: 500 }}>{lead.name}</span>{lead.event_label && <span style={{ color: "var(--stone)" }}>{lead.event_label}</span>}</figcaption>
-        </figure>
+    <section id="reviews" className="pad sec rv-sec" style={{ scrollMarginTop: 80 }}>
+      <div className="rv-head">
+        <h2 className="h-display">Reviews</h2>
+        {stats && stats.length > 0 && (
+          <div className="rv-stats">
+            {stats.map((s) => (
+              <div key={s.label}><div style={{ fontSize: 32, fontWeight: 300, letterSpacing: "-0.03em" }}>{s.value}</div><div style={{ fontSize: 14, color: "var(--muted)" }}>{s.label}</div></div>
+            ))}
+          </div>
+        )}
       </div>
-      {rest.length > 0 && (
-        <div className="grid-3">
-          {rest.map((t, i) => (
-            <figure key={i} style={{ margin: 0, padding: "22px 0", borderTop: "1px solid var(--line-soft)", display: "flex", flexDirection: "column", gap: 16 }}>
-              <Stars />
-              <blockquote style={{ margin: 0, fontSize: 17, lineHeight: 1.6, color: "var(--ink-on-glass)" }}>“{t.quote}”</blockquote>
-              <figcaption style={{ fontSize: 14 }}><span style={{ display: "block", fontWeight: 500 }}>{t.name}</span>{t.event_label && <span style={{ color: "var(--stone)" }}>{t.event_label}</span>}</figcaption>
-            </figure>
-          ))}
-        </div>
-      )}
+      <ReviewCarousel reviews={ordered} />
     </section>
   );
 }
