@@ -20,7 +20,7 @@ const DOORS = [
   { title: "Live", line: "Livestreams with graphics and on-screen hosting.", img: "/stills/s8.jpg", alt: "A performer on stage under green light", href: "/work#live" },
 ];
 
-export const revalidate = 300;
+export const revalidate = 60;
 
 export default async function Home() {
   const content = await getContent();

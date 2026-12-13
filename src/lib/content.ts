@@ -85,7 +85,7 @@ export async function getContent(): Promise<Content> {
   const base = process.env.DASHBOARD_URL;
   if (!base) return FALLBACK;
   try {
-    const res = await fetch(`${base.replace(/\/$/, "")}/api/public/website`, { next: { revalidate: 300 } });
+    const res = await fetch(`${base.replace(/\/$/, "")}/api/public/website`, { next: { revalidate: 60 } });
     if (!res.ok) return FALLBACK;
     const d = (await res.json()) as Partial<Content>;
     const films = (d.films ?? []) as Film[];
