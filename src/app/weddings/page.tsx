@@ -33,8 +33,8 @@ export default async function WeddingsPage() {
             <h1 className="h-mega">The day, as it felt.</h1>
             <p className="lead" style={{ maxWidth: "40ch" }}>Yoruba, Igbo, Hausa and white weddings, filmed by a small crew that gets to know your families first.</p>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
-              <Link href="/enquire?type=wedding" className="btn btn-solid" style={{ minHeight: 52, padding: "0 26px", fontSize: 16 }}>Check your date</Link>
-              <Link href="#film" className="btn btn-glass glass" style={{ minHeight: 52, fontSize: 16 }}>Watch a film</Link>
+              <Link href="/enquire?type=wedding" className="btn btn-solid" style={{ minHeight: 46, padding: "0 22px", fontSize: 15 }}>Check your date</Link>
+              <Link href="#film" className="btn btn-glass glass" style={{ minHeight: 46, fontSize: 15 }}>Watch a film</Link>
             </div>
           </div>
         </section>
@@ -81,16 +81,16 @@ export default async function WeddingsPage() {
           ]}
         />
 
-        <section id="date" className="date-split" style={{ marginTop: 160, display: "grid", gridTemplateColumns: "7fr 5fr", minHeight: 560, scrollMarginTop: 80 }}>
+        <section id="date" className="date-split" style={{ marginTop: 112, display: "grid", gridTemplateColumns: "7fr 5fr", minHeight: 420, scrollMarginTop: 80 }}>
           <div style={{ position: "relative", overflow: "hidden" }}>
             <img src="/stills/s47.jpg" alt="A couple in red aso-oke laughing" className="cover" loading="lazy" />
           </div>
           <div style={{ background: "var(--surface)", padding: "64px var(--gutter)", display: "flex", flexDirection: "column", justifyContent: "center", gap: 24 }}>
-            <h2 className="h-display" style={{ fontSize: "clamp(36px, 3.8vw, 60px)" }}>Is your date still free?</h2>
+            <h2 className="h-display" style={{ fontSize: "clamp(28px, 3vw, 44px)" }}>Is your date still free?</h2>
             <p style={{ margin: 0, maxWidth: "36ch", fontSize: 17, lineHeight: 1.6, color: "var(--ink-soft)" }}>We film two weddings a day at most. We reply on WhatsApp within a working day.</p>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
-              <Link href="/enquire?type=wedding" className="btn btn-solid" style={{ minHeight: 52, padding: "0 26px", fontSize: 16 }}>Check your date</Link>
-              {wa && <a href={wa} className="btn btn-outline" style={{ minHeight: 52, fontSize: 16 }}>WhatsApp us</a>}
+              <Link href="/enquire?type=wedding" className="btn btn-solid" style={{ minHeight: 46, padding: "0 22px", fontSize: 15 }}>Check your date</Link>
+              {wa && <a href={wa} className="btn btn-outline" style={{ minHeight: 46, fontSize: 15 }}>WhatsApp us</a>}
             </div>
           </div>
         </section>

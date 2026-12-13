@@ -36,9 +36,9 @@ export default async function Home() {
             <h1 className="h-mega">Everything starts with a story.</h1>
             <p className="lead" style={{ maxWidth: "44ch" }}>Films and sound for weddings, brands, live events and documentaries, shot, edited and mixed under one roof.</p>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
-              <Link href="/enquire" className="btn btn-solid" style={{ minHeight: 52, padding: "0 26px", fontSize: 16 }}>Start an enquiry</Link>
-              <Link href="/work#reel" className="btn btn-glass glass" style={{ minHeight: 52, padding: "0 24px 0 8px", fontSize: 16 }}>
-                <span style={{ width: 36, height: 36, borderRadius: 18, background: "var(--ink)", display: "inline-flex", alignItems: "center", justifyContent: "center" }}>
+              <Link href="/enquire" className="btn btn-solid" style={{ minHeight: 46, padding: "0 22px", fontSize: 15 }}>Start an enquiry</Link>
+              <Link href="/work#reel" className="btn btn-glass glass" style={{ minHeight: 46, padding: "0 20px 0 6px", fontSize: 15 }}>
+                <span style={{ width: 32, height: 32, borderRadius: 16, background: "var(--ink)", display: "inline-flex", alignItems: "center", justifyContent: "center" }}>
                   <svg width="11" height="13" viewBox="0 0 11 13" aria-hidden="true"><path d="M1 0.5l9.5 6-9.5 6z" fill="#0E0D0C" /></svg>
                 </span>
                 Watch the reel
@@ -90,9 +90,9 @@ export default async function Home() {
           <div className="split-2" style={{ alignItems: "center", borderRadius: 16, border: "1px solid var(--hairline)", background: "radial-gradient(90% 120% at 100% 0%, #2B2620 0%, #161513 55%)", padding: "clamp(24px, 4vw, 56px)" }}>
             <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
               <span style={{ fontSize: 14, color: "var(--muted)" }}>From the sound room</span>
-              <h2 className="h-display" style={{ fontSize: "clamp(36px, 3.8vw, 60px)" }}>Every film gets its own sound.</h2>
+              <h2 className="h-display" style={{ fontSize: "clamp(28px, 3vw, 44px)" }}>Every film gets its own sound.</h2>
               <p style={{ margin: 0, maxWidth: "40ch", fontSize: 17, lineHeight: 1.6, color: "var(--ink-soft)" }}>We mix, edit and master music in-house, for our films and for yours. Listen to the latest mixes.</p>
-              <Link href="/sound" className="btn btn-solid" style={{ alignSelf: "flex-start", minHeight: 52, fontSize: 16 }}>Hear the mixes</Link>
+              <Link href="/sound" className="btn btn-solid" style={{ alignSelf: "flex-start", minHeight: 46, fontSize: 15 }}>Hear the mixes</Link>
             </div>
             {tracks.length > 0 && (
               <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
@@ -129,8 +129,8 @@ export default async function Home() {
           <h2 className="h-display">Tell us about your project.</h2>
           <p className="lead" style={{ maxWidth: "40ch" }}>Weddings, brand films, live events or a sound mix. We reply on WhatsApp within a working day.</p>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
-            <Link href="/enquire" className="btn btn-solid" style={{ minHeight: 52, padding: "0 26px", fontSize: 16 }}>Start an enquiry</Link>
-            {wa && <a href={wa} className="btn btn-glass glass" style={{ minHeight: 52, fontSize: 16 }}>WhatsApp us</a>}
+            <Link href="/enquire" className="btn btn-solid" style={{ minHeight: 46, padding: "0 22px", fontSize: 15 }}>Start an enquiry</Link>
+            {wa && <a href={wa} className="btn btn-glass glass" style={{ minHeight: 46, fontSize: 15 }}>WhatsApp us</a>}
           </div>
         </PhotoBand>
       </main>

@@ -13,20 +13,18 @@ export default async function EnquirePage({ searchParams }: { searchParams: Prom
   return (
     <>
       <Header overlay={false} />
-      <main className="pad" style={{ paddingTop: 72, paddingBottom: 140 }}>
-        <div className="split-2">
-          <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
-            <h1 className="h-mega" style={{ fontSize: "clamp(48px, 6vw, 96px)" }}>Tell us about your project.</h1>
-            <p className="lead" style={{ maxWidth: "38ch", color: "var(--ink-soft)" }}>We reply on WhatsApp within a working day. If you add your email, a copy of your enquiry comes to you too.</p>
-            <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
-              {wa && <a href={wa} className="btn btn-outline" style={{ minHeight: 44, padding: "0 16px" }}>WhatsApp</a>}
-              {contact.email && <a href={`mailto:${contact.email}`} className="btn btn-outline" style={{ minHeight: 44, padding: "0 16px" }}>Email</a>}
-              {contact.instagram && <a href={`https://instagram.com/${contact.instagram}`} className="btn btn-outline" style={{ minHeight: 44, padding: "0 16px" }}>Instagram</a>}
-            </div>
-          </div>
-          <div style={{ borderRadius: 16, border: "1px solid var(--hairline)", background: "var(--surface)", padding: "clamp(20px, 3vw, 40px)" }}>
-            <EnquiryForm defaultType={sp.type} />
-          </div>
+      <main className="pad enq-page">
+        <div className="enq-intro">
+          <h1 className="h-mega" style={{ fontSize: "clamp(34px, 3.6vw, 52px)" }}>Tell us about your project.</h1>
+          <p className="lead" style={{ maxWidth: "38ch", color: "var(--ink-soft)" }}>We reply on WhatsApp within a working day. Add your email and a copy of your enquiry comes to you too.</p>
+          <p style={{ margin: 0, fontSize: 14, color: "var(--muted)", display: "flex", flexWrap: "wrap", gap: "6px 18px" }}>
+            {wa && <a href={wa} className="text-link">WhatsApp us</a>}
+            {contact.email && <a href={`mailto:${contact.email}`} className="text-link">{contact.email}</a>}
+            {contact.instagram && <a href={`https://instagram.com/${contact.instagram}`} className="text-link">@{contact.instagram}</a>}
+          </p>
+        </div>
+        <div className="enq-form">
+          <EnquiryForm defaultType={sp.type} />
         </div>
       </main>
       <SiteFooter />

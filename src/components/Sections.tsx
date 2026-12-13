@@ -26,7 +26,7 @@ export function FilmPanel({ film, eyebrow, footer, children }: { film: Film; eye
           <span style={{ fontSize: 14, color: "var(--ink-on-glass)" }}>{eyebrow ?? metaLine(film)}</span>
           <h3 className="h-display">{film.title}</h3>
           {film.story && <p style={{ margin: 0, fontSize: 18, lineHeight: 1.55, color: "var(--ink-on-glass)" }}>{film.story}</p>}
-          <Link href={filmHref(film)} className="glass" style={{ alignSelf: "flex-start", borderRadius: 999, padding: "0 22px 0 8px", minHeight: 56, display: "inline-flex", alignItems: "center", gap: 12, fontSize: 16, fontWeight: 500 }}>
+          <Link href={filmHref(film)} className="glass" style={{ alignSelf: "flex-start", borderRadius: 999, padding: "0 22px 0 8px", minHeight: 48, display: "inline-flex", alignItems: "center", gap: 10, fontSize: 15, fontWeight: 500 }}>
             <PlayDisc />{film.video_url ? "Play the film" : "About this film"}
           </Link>
         </div>
@@ -80,7 +80,7 @@ export function HowItWorks({ id, title, steps }: { id?: string; title: string; s
   const n = steps.length;
   return (
     <section id={id} className="how" style={{ scrollMarginTop: 80 }}>
-      <h2 className="h-display" style={{ marginBottom: 64 }}>{title}</h2>
+      <h2 className="h-display" style={{ marginBottom: 44 }}>{title}</h2>
       <ol className="steps">
         {steps.map((s, i) => (
           <li key={s.title} className="step">
@@ -109,7 +109,7 @@ export function Reviews({ testimonials, stats }: { testimonials: Testimonial[]; 
   const rest = testimonials.filter((t) => t !== lead).slice(0, 6);
   return (
     <section id="reviews" className="pad sec" style={{ scrollMarginTop: 80 }}>
-      <div className="split-2" style={{ alignItems: "end", marginBottom: 64 }}>
+      <div className="split-2" style={{ alignItems: "end", marginBottom: 44 }}>
         <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
           <h2 className="h-display">Reviews</h2>
           {stats && stats.length > 0 && (
@@ -121,14 +121,14 @@ export function Reviews({ testimonials, stats }: { testimonials: Testimonial[]; 
           )}
         </div>
         <figure style={{ margin: 0, display: "flex", flexDirection: "column", gap: 20 }}>
-          <blockquote style={{ margin: 0, fontSize: "clamp(26px, 2.6vw, 40px)", lineHeight: 1.22, fontWeight: 300, letterSpacing: "-0.025em" }}>“{lead.quote}”</blockquote>
+          <blockquote style={{ margin: 0, fontSize: "clamp(21px, 2vw, 30px)", lineHeight: 1.3, fontWeight: 300, letterSpacing: "-0.025em" }}>“{lead.quote}”</blockquote>
           <figcaption style={{ fontSize: 15 }}><span style={{ display: "block", fontWeight: 500 }}>{lead.name}</span>{lead.event_label && <span style={{ color: "var(--stone)" }}>{lead.event_label}</span>}</figcaption>
         </figure>
       </div>
       {rest.length > 0 && (
         <div className="grid-3">
           {rest.map((t, i) => (
-            <figure key={i} style={{ margin: 0, padding: "28px 0", borderTop: "1px solid var(--hairline)", display: "flex", flexDirection: "column", gap: 16 }}>
+            <figure key={i} style={{ margin: 0, padding: "22px 0", borderTop: "1px solid var(--hairline)", display: "flex", flexDirection: "column", gap: 16 }}>
               <Stars />
               <blockquote style={{ margin: 0, fontSize: 17, lineHeight: 1.6, color: "var(--ink-on-glass)" }}>“{t.quote}”</blockquote>
               <figcaption style={{ fontSize: 14 }}><span style={{ display: "block", fontWeight: 500 }}>{t.name}</span>{t.event_label && <span style={{ color: "var(--stone)" }}>{t.event_label}</span>}</figcaption>
@@ -164,13 +164,13 @@ export function Questions({ id = "questions", title, items }: { id?: string; tit
 }
 
 /** Full-width photo that fades to black, with the words laid on the side away from the subject. */
-export function PhotoBand({ id, img, alt, children, side = "right", imgPos = "40% 30%", narrowImg = false, minHeight = "86vh" }: { id?: string; img: string; alt: string; children: React.ReactNode; side?: "left" | "right"; imgPos?: string; narrowImg?: boolean; minHeight?: string }) {
+export function PhotoBand({ id, img, alt, children, side = "right", imgPos = "40% 30%", narrowImg = false, minHeight = "64vh" }: { id?: string; img: string; alt: string; children: React.ReactNode; side?: "left" | "right"; imgPos?: string; narrowImg?: boolean; minHeight?: string }) {
   const dir = side === "right" ? "270deg" : "90deg";
   return (
-    <section id={id} className="enq-band" style={{ position: "relative", marginTop: 160, minHeight, overflow: "hidden", display: "flex", alignItems: "center", justifyContent: side === "right" ? "flex-end" : "flex-start", scrollMarginTop: 80 }}>
+    <section id={id} className="enq-band" style={{ position: "relative", marginTop: 112, minHeight, overflow: "hidden", display: "flex", alignItems: "center", justifyContent: side === "right" ? "flex-end" : "flex-start", scrollMarginTop: 80 }}>
       <img src={img} alt={alt} className={narrowImg ? "side-img" : undefined} style={{ position: "absolute", top: 0, [side === "right" ? "left" : "right"]: 0, width: narrowImg ? "78%" : "100%", height: "100%", objectFit: "cover", objectPosition: imgPos }} loading="lazy" />
       <div className="scrim-side" aria-hidden="true" style={{ position: "absolute", inset: 0, background: `linear-gradient(${dir}, #0E0D0C 0%, #0E0D0C ${narrowImg ? 22 : 0}%, rgba(14,13,12,0.75) ${narrowImg ? 38 : 36}%, rgba(14,13,12,0) ${narrowImg ? 62 : 64}%), linear-gradient(180deg, #0E0D0C 0%, rgba(14,13,12,0) 22%, rgba(14,13,12,0) 74%, #0E0D0C 100%)` }} />
-      <div className="hero-right" style={{ position: "relative", width: "min(560px, 100%)", boxSizing: "content-box", padding: "120px var(--gutter)", display: "flex", flexDirection: "column", gap: 24 }}>
+      <div className="hero-right" style={{ position: "relative", width: "min(560px, 100%)", boxSizing: "content-box", padding: "88px var(--gutter)", display: "flex", flexDirection: "column", gap: 18 }}>
         {children}
       </div>
     </section>

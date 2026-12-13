@@ -22,7 +22,7 @@ export default function Timeline({ id, title, steps }: { id?: string; title: str
 
   return (
     <section id={id} className="how" style={{ scrollMarginTop: 80 }}>
-      <div style={{ display: "flex", flexWrap: "wrap", gap: "12px 40px", justifyContent: "space-between", alignItems: "flex-end", marginBottom: 72 }}>
+      <div style={{ display: "flex", flexWrap: "wrap", gap: "12px 40px", justifyContent: "space-between", alignItems: "flex-end", marginBottom: 48 }}>
         <h2 className="h-display">{title}</h2>
         <p style={{ margin: 0, fontSize: 15, color: "var(--muted)" }}>From first message to final cut.</p>
       </div>

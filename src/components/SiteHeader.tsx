@@ -69,7 +69,7 @@ export default function SiteHeader({ current, overlay = true, whatsapp, instagra
 
   return (
     <>
-      {!overlay && <div style={{ height: 84 }} aria-hidden="true" />}
+      {!overlay && <div style={{ height: 72 }} aria-hidden="true" />}
       <header className="header-in" style={{ position: "fixed", top: 0, left: 0, right: 0, zIndex: 40 }} ref={barRef} onMouseLeave={() => hoverOpen(null)}>
         <div
           className={solid ? "glass header-glass" : undefined}
@@ -77,7 +77,7 @@ export default function SiteHeader({ current, overlay = true, whatsapp, instagra
             borderWidth: solid ? "0 0 1px 0" : 0,
             boxShadow: solid ? undefined : "none",
             transition: "padding 0.3s ease",
-            padding: scrolled ? "8px var(--gutter)" : "20px var(--gutter)",
+            padding: scrolled ? "8px var(--gutter)" : "14px var(--gutter)",
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
@@ -86,7 +86,7 @@ export default function SiteHeader({ current, overlay = true, whatsapp, instagra
         >
           <div style={{ flex: "1 1 0", display: "flex" }}>
             <Link href="/" aria-label="Tru Studio home" style={{ display: "inline-flex", alignItems: "center", minHeight: 44 }}>
-              <img src="/logo_white.png" alt="Tru Studio" style={{ height: scrolled ? 28 : 36, width: "auto", transition: "height 0.3s ease" }} />
+              <img src="/logo_white.png" alt="Tru Studio" style={{ height: scrolled ? 26 : 30, width: "auto", transition: "height 0.3s ease" }} />
             </Link>
           </div>
           <nav aria-label="Main" className="hidden lg:flex" style={{ alignItems: "center", gap: 2 }}>
@@ -100,7 +100,7 @@ export default function SiteHeader({ current, overlay = true, whatsapp, instagra
             <Link href="/work#reel" className="nav-link hidden lg:inline-flex" style={{ gap: 8 }}>
               <Play size={10} fill="currentColor" />Reel
             </Link>
-            <Link href="/enquire" className="btn btn-solid" style={{ minHeight: scrolled ? 40 : 44, padding: "0 20px", fontSize: 15 }}>Enquire</Link>
+            <Link href="/enquire" className="btn btn-solid" style={{ minHeight: scrolled ? 38 : 42, padding: "0 18px", fontSize: 14 }}>Enquire</Link>
             <button type="button" className="icon-btn btn-outline lg:hidden" aria-label="Open menu" aria-expanded={menu} onClick={() => setMenu(true)}>
               <svg width="18" height="12" viewBox="0 0 18 12" fill="none" aria-hidden="true"><path d="M1 1h16M1 6h16M1 11h16" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>
             </button>
@@ -132,8 +132,8 @@ export default function SiteHeader({ current, overlay = true, whatsapp, instagra
             <PhoneGroup group={GROUPS[2]} open={phoneOpen === "studio"} toggle={() => setPhoneOpen(phoneOpen === "studio" ? null : "studio")} close={() => setMenu(false)} />
           </nav>
           <div style={{ marginTop: "auto", paddingTop: 32, display: "flex", flexDirection: "column", gap: 10 }}>
-            <Link href="/enquire" onClick={() => setMenu(false)} className="btn btn-solid" style={{ minHeight: 52, fontSize: 16 }}>Enquire</Link>
-            {whatsapp && <a href={whatsapp} className="btn btn-outline" style={{ minHeight: 52, fontSize: 16 }}>WhatsApp us</a>}
+            <Link href="/enquire" onClick={() => setMenu(false)} className="btn btn-solid" style={{ minHeight: 46, fontSize: 15 }}>Enquire</Link>
+            {whatsapp && <a href={whatsapp} className="btn btn-outline" style={{ minHeight: 46, fontSize: 15 }}>WhatsApp us</a>}
             {instagram && (
               <p style={{ margin: "6px 0 0", fontSize: 14, color: "var(--ink-soft)", textAlign: "center" }}>
                 <a href={`https://instagram.com/${instagram}`} style={{ textDecoration: "underline", textUnderlineOffset: 3 }}>Instagram @{instagram}</a>

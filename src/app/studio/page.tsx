@@ -70,7 +70,7 @@ export default async function StudioPage() {
 
         <section className="pad" style={{ padding: "140px var(--gutter) 120px", display: "flex", flexWrap: "wrap", gap: 24, justifyContent: "space-between", alignItems: "center" }}>
           <h2 className="h-display">Tell us about your project.</h2>
-          <Link href="/enquire" className="btn btn-solid" style={{ minHeight: 52, padding: "0 26px", fontSize: 16 }}>Start an enquiry</Link>
+          <Link href="/enquire" className="btn btn-solid" style={{ minHeight: 46, padding: "0 22px", fontSize: 15 }}>Start an enquiry</Link>
         </section>
       </main>
       <SiteFooter />

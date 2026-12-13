@@ -11,7 +11,7 @@ export default async function SiteFooter() {
 
   return (
     <footer style={{ borderTop: "1px solid var(--hairline)" }}>
-      <div className="wrap" style={{ padding: "64px var(--gutter) 40px" }}>
+      <div className="wrap" style={{ padding: "48px var(--gutter) 32px" }}>
         <div className="foot-grid">
           <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
             <img src="/logo_white.png" alt="Tru Studio" style={{ height: 34, width: "auto", alignSelf: "flex-start" }} />
@@ -24,12 +24,12 @@ export default async function SiteFooter() {
           <div>
             <div className="foot-head">Contact</div>
             {wa && <a className="foot-link" href={wa}>WhatsApp</a>}
-            {contact.email && <a className="foot-link" href={`mailto:${contact.email}`}>{contact.email}</a>}
+            {contact.email && <a className="foot-link" href={`mailto:${contact.email}`}>Email</a>}
             {contact.instagram && <a className="foot-link" href={`https://instagram.com/${contact.instagram}`}>Instagram</a>}
             <Link className="foot-link" href="/enquire">Enquiry form</Link>
           </div>
         </div>
-        <div style={{ marginTop: 56, paddingTop: 24, borderTop: "1px solid var(--hairline)", display: "flex", flexWrap: "wrap", gap: "12px 32px", justifyContent: "space-between", fontSize: 13, color: "var(--stone)" }}>
+        <div style={{ marginTop: 40, paddingTop: 20, borderTop: "1px solid var(--hairline)", display: "flex", flexWrap: "wrap", gap: "12px 32px", justifyContent: "space-between", fontSize: 13, color: "var(--stone)" }}>
           <span>© {new Date().getFullYear()} The Tru Studio, RC 8545211</span>
           <span>Filming worldwide.</span>
         </div>
