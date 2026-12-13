@@ -7,7 +7,10 @@ export default async function SiteFooter() {
   const wa = whatsappLink(contact.phone, "Hi Tru Studio, I'd like to talk about a film.");
   const SHORT: Record<string, string> = { "Brand and corporate films": "Brand and corporate", "Documentary and short film": "Documentary", "Live events and livestreaming": "Live and livestream" };
   const services = GROUPS[1].items.map((i) => ({ ...i, label: SHORT[i.label] ?? i.label }));
-  const studio = GROUPS[2].items.filter((i) => i.href !== "/enquire").map((i) => ({ ...i, label: i.label.replace("About Tru Studio", "About") }));
+  const studio = [
+    ...GROUPS[2].items.filter((i) => i.href !== "/enquire").map((i) => ({ ...i, label: i.label.replace("About Tru Studio", "About") })),
+    { label: "Careers", href: "/careers" },
+  ];
 
   return (
     <footer className="site-foot">

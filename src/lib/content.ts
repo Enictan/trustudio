@@ -37,10 +37,44 @@ export type Mix = {
 
 export type Testimonial = { name: string; event_label: string | null; quote: string; featured: boolean };
 
+export type JobKind = "intern" | "career" | "freelance" | "gig";
+
+/** An opening posted from the dashboard (Website → Jobs). */
+export type Job = {
+  slug: string;
+  title: string;
+  kind: JobKind;
+  team: string | null;
+  location: string | null;
+  work_mode: string | null;
+  pay: string | null;
+  summary: string | null;
+  details: string | null;
+  requirements: string | null;
+  closes_on: string | null;
+  created_at: string;
+};
+
+export const JOB_KINDS: { id: JobKind; label: string }[] = [
+  { id: "intern", label: "Internship" },
+  { id: "career", label: "Career" },
+  { id: "freelance", label: "Freelance" },
+  { id: "gig", label: "Gig" },
+];
+export const jobKindLabel = (k: string) => JOB_KINDS.find((x) => x.id === k)?.label ?? k;
+
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+/** "12 Jan 2027" from "2027-01-12". */
+export function shortDate(d: string | null): string {
+  const m = d?.match(/^(\d{4})-(\d{2})-(\d{2})/);
+  return m ? `${Number(m[3])} ${MONTHS[Number(m[2]) - 1]} ${m[1]}` : "";
+}
+
 export type Content = {
   films: Film[];
   mixes: Mix[];
   testimonials: Testimonial[];
+  jobs: Job[];
   weddingFrom: number | null;
   contact: { email: string | null; phone: string | null; instagram: string | null };
 };
@@ -81,6 +115,7 @@ const FALLBACK: Content = {
   ],
   mixes: [],
   testimonials: [],
+  jobs: [],
   weddingFrom: null,
   contact: { email: null, phone: null, instagram: "trustudio" },
 };
@@ -97,6 +132,7 @@ export async function getContent(): Promise<Content> {
       films: films.length ? films : FALLBACK.films,
       mixes: (d.mixes ?? []) as Mix[],
       testimonials: (d.testimonials ?? []) as Testimonial[],
+      jobs: (d.jobs ?? []) as Job[],
       weddingFrom: d.weddingFrom ?? null,
       contact: { ...FALLBACK.contact, ...(d.contact ?? {}) },
     };
