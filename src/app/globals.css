@@ -458,4 +458,11 @@ body::before {
   .mood-tabs::-webkit-scrollbar { display: none; }
   .mood-tabs .tab { flex: 0 0 auto; }
 }
+
+/* Contact icon buttons */
+.contact-icons { display: flex; flex-wrap: wrap; gap: 10px; }
+.contact-icon { width: var(--ci); height: var(--ci); border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; color: var(--ink); transition: transform 0.2s ease, background 0.2s ease; }
+.contact-icon:hover { transform: translateY(-2px); background: linear-gradient(155deg, rgba(255,255,255,0.24), rgba(255,255,255,0.08) 55%), rgba(32,30,28,0.42); }
+.contact-icon:active { transform: scale(0.95); }
+@media (prefers-reduced-motion: reduce) { .contact-icon { transition: none; } .contact-icon:hover { transform: none; } }
 }
