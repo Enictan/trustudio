@@ -22,6 +22,36 @@ const Pause = ({ size = 16, fill = "#0E0D0C" }: { size?: number; fill?: string }
   <svg width={size} height={size} viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12" rx="1" fill={fill} /><rect x="9.5" y="2" width="3.5" height="12" rx="1" fill={fill} /></svg>
 );
 
+const Heart = ({ on }: { on: boolean }) => (
+  <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14s-5.5-3.4-5.5-7.4A3.1 3.1 0 0 1 8 4.6a3.1 3.1 0 0 1 5.5 2C13.5 10.6 8 14 8 14z" fill={on ? "currentColor" : "none"} stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" /></svg>
+);
+const ShareIcon = () => (
+  <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 10V2M5 5l3-3 3 3M3 9v4h10V9" stroke="currentColor" strokeWidth="1.4" fill="none" strokeLinecap="round" strokeLinejoin="round" /></svg>
+);
+const DownloadIcon = () => (
+  <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M5 7l3 3 3-3M3 13h10" stroke="currentColor" strokeWidth="1.4" fill="none" strokeLinecap="round" strokeLinejoin="round" /></svg>
+);
+
+const LIKED_KEY = "ts-liked";
+function readLiked(): string[] {
+  try { return JSON.parse(localStorage.getItem(LIKED_KEY) ?? "[]") as string[]; } catch { return []; }
+}
+/** A random id for this browser, so each visitor can like a mix once. No sign-up, nothing personal. */
+function visitorId(): string {
+  try {
+    let v = localStorage.getItem("ts-visitor");
+    if (!v) { v = (crypto.randomUUID?.() ?? `${Date.now()}${Math.random()}`).replace(/[^A-Za-z0-9]/g, "").slice(0, 32); localStorage.setItem("ts-visitor", v); }
+    return v;
+  } catch { return ""; }
+}
+/** The download address: Supabase storage serves the file as a download when asked with ?download=<name>. */
+function downloadHref(t: Mix): string | null {
+  if (!t.allow_download || !t.audio_url) return null;
+  const ext = t.audio_url.split("?")[0].match(/\.(mp3|wav|m4a|aac)$/i)?.[1]?.toLowerCase() ?? "mp3";
+  const name = `${t.title.replace(/[^A-Za-z0-9 _-]+/g, "").trim() || "mix"} - Tru Studio.${ext}`;
+  return `${t.audio_url}${t.audio_url.includes("?") ? "&" : "?"}download=${encodeURIComponent(name)}`;
+}
+
 /**
  * The Sound page's player: a featured mix tied to its film, with an Original song / Our mix
  * switch when the original has been uploaded, and the other mixes as cards below.
@@ -35,11 +65,53 @@ export default function SoundPlayer({ tracks }: { tracks: Track[] }) {
   const [playing, setPlaying] = useState(false);
   const [time, setTime] = useState(0);
   const [dur, setDur] = useState(0);
+  const [liked, setLiked] = useState<string[]>([]);
+  const [likes, setLikes] = useState<Record<string, number>>(() => Object.fromEntries(tracks.map((t) => [t.id, t.likes ?? 0])));
+  const [toast, setToast] = useState<string | null>(null);
   const cur = tracks[sel];
   const shape = useMemo(() => (cur ? bars(cur.id) : []), [cur]);
   const list = tracks.map((t, i) => ({ t, i })).filter(({ t }) => mood === "All" || t.mood === mood);
   const moods = MOODS.filter((m) => m === "All" || tracks.some((t) => t.mood === m));
   const src = side === "original" && cur?.original_url ? cur.original_url : cur?.audio_url ?? undefined;
+
+  // Remember what this browser liked, and open a shared mix (/sound?mix=<id>) ready to play
+  useEffect(() => {
+    setLiked(readLiked());
+    const id = new URLSearchParams(window.location.search).get("mix");
+    const i = id ? tracks.findIndex((t) => t.id === id) : -1;
+    if (i > 0) setSel(i);
+    if (i >= 0) document.getElementById("featured-mix")?.scrollIntoView({ block: "center" });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useEffect(() => {
+    if (!toast) return;
+    const t = setTimeout(() => setToast(null), 2200);
+    return () => clearTimeout(t);
+  }, [toast]);
+
+  async function share(t: Track) {
+    const url = `${window.location.origin}/sound?mix=${t.id}`;
+    const title = `${t.title} · Tru Studio`;
+    try {
+      if (navigator.share) { await navigator.share({ title, text: t.scoredFor ? `${t.title}, made for ${t.scoredFor}` : t.title, url }); return; }
+      await navigator.clipboard.writeText(url);
+      setToast("Link copied");
+    } catch (e) {
+      if ((e as Error)?.name !== "AbortError") setToast("Couldn't share. Copy the address bar instead.");
+    }
+  }
+
+  async function like(t: Track) {
+    const on = !liked.includes(t.id);
+    const nextLiked = on ? [...liked, t.id] : liked.filter((x) => x !== t.id);
+    setLiked(nextLiked);
+    setLikes((m) => ({ ...m, [t.id]: Math.max(0, (m[t.id] ?? 0) + (on ? 1 : -1)) }));
+    try { localStorage.setItem(LIKED_KEY, JSON.stringify(nextLiked)); } catch { /* private mode */ }
+    const res = await fetch("/api/mix-like", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ mix: t.id, visitor: visitorId(), like: on }) }).catch(() => null);
+    const j = res?.ok ? ((await res.json().catch(() => null)) as { likes?: number } | null) : null;
+    if (typeof j?.likes === "number") setLikes((m) => ({ ...m, [t.id]: j.likes as number }));
+  }
 
   // A new mix starts from the top, on our mix
   useEffect(() => { setSide("mix"); setTime(0); }, [sel]);
@@ -107,6 +179,13 @@ export default function SoundPlayer({ tracks }: { tracks: Track[] }) {
             </span>
           </div>
           <div className="np-controls">
+            <div className="np-acts">
+              <button type="button" className={`np-act${liked.includes(cur.id) ? " is-on" : ""}`} aria-pressed={liked.includes(cur.id)} aria-label={liked.includes(cur.id) ? `Unlike ${cur.title}` : `Like ${cur.title}`} onClick={() => like(cur)}>
+                <Heart on={liked.includes(cur.id)} />{(likes[cur.id] ?? 0) > 0 && <span className="np-act-n">{likes[cur.id]}</span>}
+              </button>
+              <button type="button" className="np-act" aria-label={`Share ${cur.title}`} onClick={() => share(cur)}><ShareIcon /></button>
+              {downloadHref(cur) && <a className="np-act" href={downloadHref(cur)!} download aria-label={`Download ${cur.title}`}><DownloadIcon /></a>}
+            </div>
             {cur.original_url && (
               <div role="group" aria-label="Compare" className="ab-switch ab-mini">
                 <button type="button" aria-pressed={side === "original"} onClick={() => compare("original")}>Original</button>
@@ -130,6 +209,7 @@ export default function SoundPlayer({ tracks }: { tracks: Track[] }) {
             <span className="np-time">{mmss(dur || cur.duration_sec) ?? ""}</span>
           </div>
           {cur.note && <p className="np-note">{cur.note}</p>}
+          <span className={`np-toast${toast ? " is-on" : ""}`} role="status" aria-live="polite">{toast}</span>
         </div>
       </section>
 
@@ -154,7 +234,7 @@ export default function SoundPlayer({ tracks }: { tracks: Track[] }) {
                 </span>
                 <span style={{ flex: "1 1 auto", minWidth: 0, display: "flex", flexDirection: "column", gap: 3, textAlign: "left" }}>
                   <span style={{ fontSize: 14, fontWeight: 500, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{t.title}</span>
-                  <span style={{ fontSize: 12, color: "var(--muted)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{[t.scoredFor, t.mood, t.original_url && "Before and after"].filter(Boolean).join(" · ")}</span>
+                  <span style={{ fontSize: 12, color: "var(--muted)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{[t.scoredFor, t.mood, t.original_url && "Before and after", (likes[t.id] ?? 0) > 0 && `♥ ${likes[t.id]}`].filter(Boolean).join(" · ")}</span>
                   
                 </span>
                 <span style={{ fontSize: 12, color: "var(--muted)" }}>{mmss(t.duration_sec)}</span>

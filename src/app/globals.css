@@ -432,6 +432,15 @@ body::before {
 .np-controls { grid-area: controls; display: flex; align-items: center; gap: 10px; }
 .np-play { width: 44px; height: 44px; flex: 0 0 auto; border-radius: 22px; border: 0; background: var(--ink); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: transform 0.2s ease; }
 .np-play:active { transform: scale(0.94); }
+.np { position: relative; }
+.np-acts { display: flex; align-items: center; gap: 6px; }
+.np-act { min-width: 36px; height: 36px; padding: 0 10px; border-radius: 18px; border: 1px solid rgba(242, 237, 228, 0.16); background: transparent; color: var(--ink-soft); display: inline-flex; align-items: center; justify-content: center; gap: 6px; font: inherit; font-size: 13px; font-variant-numeric: tabular-nums; cursor: pointer; text-decoration: none; transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease; }
+.np-act:hover { background: rgba(242, 237, 228, 0.08); color: var(--ink); }
+.np-act.is-on { color: #F2A3A3; border-color: rgba(242, 163, 163, 0.4); }
+.np-act.is-on svg { animation: np-pop 0.35s cubic-bezier(0.3, 1.6, 0.5, 1); }
+@keyframes np-pop { 0% { transform: scale(0.7); } 100% { transform: scale(1); } }
+.np-toast { position: absolute; left: 50%; bottom: -14px; transform: translate(-50%, 100%); padding: 7px 14px; border-radius: 999px; background: var(--ink); color: #0E0D0C; font-size: 13px; opacity: 0; pointer-events: none; transition: opacity 0.25s ease, transform 0.25s ease; white-space: nowrap; }
+.np-toast.is-on { opacity: 1; transform: translate(-50%, 70%); }
 .np-wave { grid-area: wave; display: flex; align-items: center; gap: 10px; min-width: 0; }
 .np-time { font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; min-width: 28px; }
 .np-wave .np-time:last-child { text-align: right; }
@@ -441,7 +450,8 @@ body::before {
 .mix-card { padding: 8px; gap: 12px; border-radius: 12px; }
 .mix-grid { gap: 10px; }
 @media (max-width: 900px) {
-  .np { grid-template-columns: 64px minmax(0, 1fr) auto; grid-template-areas: "cover info controls" "wave wave wave" "ab ab ab" "note note note"; padding: 12px; gap: 10px 12px; }
+  .np { grid-template-columns: 64px minmax(0, 1fr) auto; grid-template-areas: "cover info controls" "wave wave wave" "ab ab acts" "note note note"; padding: 12px; gap: 10px 12px; }
+  .np-controls .np-acts { grid-area: acts; justify-self: end; }
   .np-cover { width: 64px; height: 64px; border-radius: 12px; }
   .np-title { font-size: 17px; }
   .np-controls { display: contents; }
@@ -519,7 +529,7 @@ body::before {
   .job-apply { position: static; padding: 18px; }
   .job-jump { display: inline-flex; align-self: flex-start; min-height: 46px; }
 }
-@media (prefers-reduced-motion: reduce) { .job-row, .job-arrow { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .job-row, .job-arrow { transition: none; } .np-act.is-on svg { animation: none; } }
 
 /* ── Reviews: one at a time, centred ─────────────────────────────────── */
 .rv-sec { overflow-x: clip; display: flex; flex-direction: column; align-items: center; text-align: center; }

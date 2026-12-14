@@ -33,6 +33,9 @@ export type Mix = {
   story?: string | null;
   note?: string | null;
   original_url?: string | null;
+  /** Dashboard v60: how many visitors liked it, and whether it shows a Download button. */
+  likes?: number;
+  allow_download?: boolean;
 };
 
 export type Testimonial = { name: string; event_label: string | null; quote: string; featured: boolean };

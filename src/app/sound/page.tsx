@@ -5,7 +5,26 @@ import SiteFooter from "@/components/SiteFooter";
 import SoundPlayer, { type Track } from "@/components/SoundPlayer";
 import { getContent, whatsappLink } from "@/lib/content";
 
-export const metadata: Metadata = { title: "Sound", description: "Mixes, music edits and audio post from the Tru Studio edit suite." };
+const DESCRIPTION = "Mixes, music edits and audio post from the Tru Studio edit suite.";
+
+/** A shared mix (/sound?mix=<id>) previews with its own title and cover. */
+export async function generateMetadata({ searchParams }: { searchParams: Promise<{ mix?: string }> }): Promise<Metadata> {
+  const id = (await searchParams).mix;
+  if (!id) return { title: "Sound", description: DESCRIPTION };
+  const { mixes, films } = await getContent();
+  const m = mixes.find((x) => x.id === id && x.audio_url);
+  if (!m) return { title: "Sound", description: DESCRIPTION };
+  const film = films.find((f) => f.id === m.film_id);
+  const cover = m.cover_url ?? film?.poster_url ?? null;
+  const scored = film?.title ?? m.film_title;
+  const description = m.story ?? (scored ? `A Tru Studio mix made for ${scored}.` : "A mix from the Tru Studio edit suite.");
+  return {
+    title: `${m.title} · Sound`,
+    description,
+    openGraph: { title: `${m.title} · Tru Studio`, description, ...(cover ? { images: [cover] } : {}) },
+    twitter: { card: "summary_large_image", title: `${m.title} · Tru Studio`, description, ...(cover ? { images: [cover] } : {}) },
+  };
+}
 export const revalidate = 60;
 
 const SERVICES = [
