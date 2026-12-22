@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { Header } from "@/components/Chrome";
 import SiteFooter from "@/components/SiteFooter";
 import JobBoard from "@/components/JobBoard";
-import ContactIcons from "@/components/ContactIcons";
-import { getContent, whatsappLink } from "@/lib/content";
+import TalentBand from "@/components/TalentBand";
+import { getContent } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Careers",
@@ -12,8 +12,7 @@ export const metadata: Metadata = {
 export const revalidate = 60;
 
 export default async function CareersPage() {
-  const { jobs, contact } = await getContent();
-  const wa = whatsappLink(contact.phone, "Hi Tru Studio, I'd like to work with you. Here's my work: ");
+  const { jobs } = await getContent();
   return (
     <>
       <Header overlay={false} />
@@ -25,20 +24,14 @@ export default async function CareersPage() {
           </p>
         </section>
 
-        <section className="pad" style={{ paddingTop: 28, paddingBottom: 88 }}>
-          {jobs.length ? (
+        {jobs.length > 0 && (
+          <section className="pad" style={{ paddingTop: 28 }}>
             <JobBoard jobs={jobs} />
-          ) : (
-            <div className="glass-soft careers-empty">
-              <div style={{ display: "flex", flexDirection: "column", gap: 8, minWidth: 0 }}>
-                <h2 className="h-display" style={{ fontSize: "clamp(24px, 2.4vw, 32px)" }}>No openings right now.</h2>
-                <p className="lead" style={{ maxWidth: "52ch", color: "var(--ink-soft)" }}>
-                  We still want to see your work. Send your showreel or portfolio and tell us what you do. We keep good people in mind for the next shoot.
-                </p>
-              </div>
-              <ContactIcons whatsapp={wa} email={contact.email} instagram={contact.instagram} />
-            </div>
-          )}
+          </section>
+        )}
+
+        <section id="talent" className="pad" style={{ paddingTop: jobs.length ? 56 : 28, paddingBottom: 88, scrollMarginTop: 90 }}>
+          <TalentBand />
         </section>
       </main>
       <SiteFooter />

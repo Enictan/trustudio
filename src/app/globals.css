@@ -585,3 +585,44 @@ body::before {
   .rv-dot i { animation: none; transform: none; }
 }
 @media (max-width: 360px) { .rv-dot { width: 14px; } .rv-dot-on::before, .rv-dot i { width: 14px; } .rv-dot-on::before { margin-left: -7px; } }
+
+/* ── Talent pool ─────────────────────────────────────────────────────── */
+.talent-band { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 28px 48px; align-items: center; padding: 34px 36px; border-radius: 18px; }
+.talent-copy { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.talent-h { margin: 0; font-size: clamp(28px, 2.8vw, 38px); font-weight: 300; letter-spacing: -0.03em; line-height: 1.1; }
+.talent-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 6px; }
+.talent-roles { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; align-content: center; }
+.talent-chip { display: inline-flex; align-items: center; min-height: 34px; padding: 0 13px; border-radius: 999px; border: 1px solid rgba(242, 237, 228, 0.14); font-size: 13px; color: var(--ink-soft); }
+.talent-page { padding-top: 40px; padding-bottom: 96px; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; align-items: start; }
+.talent-intro { display: flex; flex-direction: column; gap: 14px; position: sticky; top: 110px; }
+.talent-title { font-size: clamp(36px, 4.2vw, 60px); }
+.talent-form-wrap { border-radius: 18px; padding: 24px; min-width: 0; }
+.talent-form { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.talent-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 12px; min-width: 0; }
+.talent-set { border: 0; margin: 0; padding: 0; min-width: 0; }
+.talent-set legend { padding: 0; margin-bottom: 8px; }
+.talent-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.talent-pick { min-height: 38px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(242, 237, 228, 0.18); background: transparent; color: var(--ink-soft); font: inherit; font-size: 14px; cursor: pointer; transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease; }
+.talent-pick:hover { border-color: rgba(242, 237, 228, 0.4); color: var(--ink); }
+.talent-pick.is-on { background: var(--ink); border-color: var(--ink); color: #0E0D0C; }
+.talent-seg { display: flex; padding: 3px; border-radius: 999px; border: 1px solid rgba(242, 237, 228, 0.16); }
+.talent-seg button { flex: 1 1 0; min-height: 38px; padding: 0 8px; border: 0; border-radius: 999px; background: transparent; color: var(--ink-soft); font: inherit; font-size: 14px; line-height: 1.2; cursor: pointer; transition: background-color 0.2s ease, color 0.2s ease; }
+.talent-seg button.is-on { background: var(--ink); color: #0E0D0C; }
+.talent-consent { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.45; color: var(--ink-soft); cursor: pointer; }
+.talent-consent input { width: 20px; height: 20px; margin: 1px 0 0; flex: none; accent-color: #F2EDE4; }
+.talent-err { margin: 0; color: #F2B8A9; font-size: 15px; }
+.talent-submit { min-height: 48px; align-self: stretch; }
+.talent-done { display: flex; flex-direction: column; gap: 12px; }
+.talent-done-h { margin: 0; font-size: clamp(24px, 2.4vw, 30px); font-weight: 300; letter-spacing: -0.025em; line-height: 1.15; }
+.talent-form select.field { appearance: none; background-image: linear-gradient(45deg, transparent 50%, rgba(242,237,228,0.6) 50%), linear-gradient(135deg, rgba(242,237,228,0.6) 50%, transparent 50%); background-position: calc(100% - 18px) 50%, calc(100% - 13px) 50%; background-size: 5px 5px; background-repeat: no-repeat; padding-right: 34px; }
+.talent-form select.field option { color: #0E0D0C; }
+@media (max-width: 900px) {
+  .talent-band { grid-template-columns: 1fr; padding: 22px 20px; }
+  .talent-page { grid-template-columns: 1fr; gap: 20px; padding-top: 24px; padding-bottom: 72px; }
+  .talent-intro { position: static; }
+  .talent-form-wrap { padding: 18px; }
+}
+@media (max-width: 560px) {
+  .talent-pair { grid-template-columns: 1fr; }
+  .talent-seg button { font-size: 13px; }
+}
