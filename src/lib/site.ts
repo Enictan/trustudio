@@ -13,6 +13,8 @@ export const WORK: MenuGroup = {
     { label: "Brands", href: "/work#brands" },
     { label: "Film and documentary", href: "/work#film" },
     { label: "Live", href: "/work#live" },
+    { label: "Birthdays", href: "/work#birthday" },
+    { label: "Burials", href: "/work#burial" },
   ],
 };
 

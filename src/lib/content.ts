@@ -2,7 +2,7 @@
 // public read-only feed. Until the dashboard has published anything, or if it can't
 // be reached, the site falls back to the films below so it is never empty.
 
-export type FilmCategory = "wedding" | "brands" | "film" | "live";
+export type FilmCategory = "wedding" | "brands" | "film" | "live" | "birthday" | "burial";
 
 export type Film = {
   id: string;
@@ -87,9 +87,11 @@ export const CATEGORY_LABEL: Record<FilmCategory, string> = {
   brands: "Brands",
   film: "Film & Documentary",
   live: "Live",
+  birthday: "Birthdays",
+  burial: "Burials",
 };
 
-const KIND_DEFAULT: Record<FilmCategory, string> = { wedding: "Wedding", brands: "Brand film", film: "Film", live: "Live" };
+const KIND_DEFAULT: Record<FilmCategory, string> = { wedding: "Wedding", brands: "Brand film", film: "Film", live: "Live", birthday: "Birthday", burial: "Burial" };
 
 /** "Wedding · Akure · 2025" */
 export function metaLine(f: Pick<Film, "kind" | "category" | "city" | "year">): string {

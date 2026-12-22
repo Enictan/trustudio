@@ -10,6 +10,8 @@ const TABS: { id: FilmCategory; label: string; more: string; href: string }[] = 
   { id: "brands", label: "Brands", more: "More brand films", href: "/work#brands" },
   { id: "live", label: "Live", more: "More live work", href: "/work#live" },
   { id: "film", label: "Film", more: "More films", href: "/work#film" },
+  { id: "birthday", label: "Birthdays", more: "More birthday films", href: "/work#birthday" },
+  { id: "burial", label: "Burials", more: "More burial films", href: "/work#burial" },
 ];
 
 /** Recent work: one featured film per area, switched with tabs. Areas with no films yet are left out. */
