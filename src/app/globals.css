@@ -313,7 +313,7 @@ body::before {
 }
 .date-img { -webkit-mask-image: linear-gradient(90deg, #000 55%, transparent 100%), linear-gradient(180deg, transparent 0%, #000 16%, #000 84%, transparent 100%); -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, #000 55%, transparent 100%), linear-gradient(180deg, transparent 0%, #000 16%, #000 84%, transparent 100%); mask-composite: intersect; }
 .date-panel { margin: 0 var(--gutter) 0 -64px; position: relative; align-self: center; }
-.site-foot { background: linear-gradient(180deg, transparent, rgba(14, 13, 12, 0.55)); }
+.site-foot { background: linear-gradient(180deg, transparent, rgba(14, 13, 12, 0.55)); padding-bottom: 56px; } /* room for the music button at the very end */
 
 @media (max-width: 900px) {
   .side-img.band-img { -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 55%, transparent 92%); -webkit-mask-composite: source-over; mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 55%, transparent 92%); mask-composite: add; }
@@ -564,7 +564,7 @@ body::before {
 .rv-arrow:hover { background: rgba(242, 237, 228, 0.1); color: var(--ink); }
 .rv-count { min-width: 64px; text-align: center; font-size: 14px; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
 .rv-dots { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0 2px; min-width: 0; }
-.rv-dot { position: relative; width: 22px; height: 28px; padding: 0; border: 0; background: transparent; cursor: pointer; }
+.rv-dot { position: relative; width: 24px; height: 28px; padding: 0; border: 0; background: transparent; cursor: pointer; }
 .rv-dot::before { content: ""; position: absolute; left: 50%; top: 50%; width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 3px; background: rgba(242, 237, 228, 0.28); transition: width 0.3s ease, margin 0.3s ease, background-color 0.3s ease; }
 .rv-dot-on::before { width: 22px; margin-left: -11px; background: rgba(242, 237, 228, 0.28); }
 .rv-dot-on:not(:has(i))::before { background: var(--ink); }
@@ -575,16 +575,12 @@ body::before {
   .rv-quote { font-size: 20px; }
   .rv { gap: 22px; }
   .rv-nav { gap: 8px; }
-  .rv-dot { width: 18px; }
-  .rv-dot-on::before, .rv-dot i { width: 18px; }
-  .rv-dot-on::before { margin-left: -9px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .rv-slide, .rv-off { transition: opacity 0.4s ease; transform: none !important; filter: none !important; }
   .rv-on { animation: none; }
   .rv-dot i { animation: none; transform: none; }
 }
-@media (max-width: 360px) { .rv-dot { width: 14px; } .rv-dot-on::before, .rv-dot i { width: 14px; } .rv-dot-on::before { margin-left: -7px; } }
 
 /* ── Talent pool ─────────────────────────────────────────────────────── */
 .talent-band { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 28px 48px; align-items: center; padding: 34px 36px; border-radius: 18px; }
@@ -626,3 +622,8 @@ body::before {
   .talent-pair { grid-template-columns: 1fr; }
   .talent-seg button { font-size: 13px; }
 }
+
+/* ── Page not found ──────────────────────────────────────────────────── */
+.nf { padding-top: 72px; padding-bottom: 120px; display: flex; flex-direction: column; gap: 18px; }
+.nf-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+@media (max-width: 900px) { .nf { padding-top: 40px; padding-bottom: 88px; } }

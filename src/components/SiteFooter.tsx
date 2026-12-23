@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { getContent, whatsappLink } from "@/lib/content";
 import { GROUPS } from "@/lib/site";
+import Img from "@/components/Img";
 
 export default async function SiteFooter() {
   const { contact } = await getContent();
@@ -17,7 +18,7 @@ export default async function SiteFooter() {
       <div className="wrap" style={{ padding: "48px var(--gutter) 32px" }}>
         <div className="foot-grid">
           <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
-            <img src="/logo_white.png" alt="Tru Studio" style={{ height: 34, width: "auto", alignSelf: "flex-start" }} />
+            <Img src="/logo_white.png" sizes="128px" loading="lazy" alt="Tru Studio" style={{ height: 34, width: "auto", alignSelf: "flex-start" }} />
             <p style={{ margin: 0, maxWidth: "30ch", fontSize: 15, lineHeight: 1.6, color: "var(--muted)" }}>Films and sound for weddings, brands and live events. Filming worldwide.</p>
             <Link href="/enquire" className="btn btn-solid" style={{ alignSelf: "flex-start", minHeight: 44, padding: "0 20px" }}>Start an enquiry</Link>
           </div>

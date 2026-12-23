@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { og } from "@/lib/seo";
 import Link from "next/link";
 import { Header } from "@/components/Chrome";
 import SiteFooter from "@/components/SiteFooter";
@@ -10,10 +11,10 @@ const DESCRIPTION = "Mixes, music edits and audio post from the Tru Studio edit 
 /** A shared mix (/sound?mix=<id>) previews with its own title and cover. */
 export async function generateMetadata({ searchParams }: { searchParams: Promise<{ mix?: string }> }): Promise<Metadata> {
   const id = (await searchParams).mix;
-  if (!id) return { title: "Sound", description: DESCRIPTION };
+  if (!id) return { title: "Sound", description: DESCRIPTION, openGraph: og("/stills/s29.jpg"), alternates: { canonical: "/sound" } };
   const { mixes, films } = await getContent();
   const m = mixes.find((x) => x.id === id && x.audio_url);
-  if (!m) return { title: "Sound", description: DESCRIPTION };
+  if (!m) return { title: "Sound", description: DESCRIPTION, openGraph: og("/stills/s29.jpg"), alternates: { canonical: "/sound" } };
   const film = films.find((f) => f.id === m.film_id);
   const cover = m.cover_url ?? film?.poster_url ?? null;
   const scored = film?.title ?? m.film_title;
@@ -21,7 +22,8 @@ export async function generateMetadata({ searchParams }: { searchParams: Promise
   return {
     title: `${m.title} · Sound`,
     description,
-    openGraph: { title: `${m.title} · Tru Studio`, description, ...(cover ? { images: [cover] } : {}) },
+    openGraph: og(cover ?? "/stills/s29.jpg", `${m.title} · Tru Studio`, description),
+    alternates: { canonical: "/sound" },
     twitter: { card: "summary_large_image", title: `${m.title} · Tru Studio`, description, ...(cover ? { images: [cover] } : {}) },
   };
 }

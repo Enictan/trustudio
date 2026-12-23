@@ -3,16 +3,18 @@ import "@fontsource-variable/inter";
 import "./globals.css";
 import SiteSound from "@/components/SiteSound";
 import { getContent } from "@/lib/content";
+import { JsonLd, og, studioJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.thetrustudio.com"),
   title: { default: "Tru Studio · Everything starts with a story", template: "%s · Tru Studio" },
   description: "Wedding, brand, documentary and live films, filmed wherever the story is.",
-  openGraph: { images: ["/stills/hero.jpg"], siteName: "Tru Studio" },
+  openGraph: og("/stills/hero.jpg"),
+  twitter: { card: "summary_large_image" },
 };
 
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  const { mixes } = await getContent();
+  const { mixes, contact } = await getContent();
   // Lighter files first, so visitors on mobile data start on an MP3 rather than a WAV
   const tunes = mixes
     .filter((m) => m.audio_url)
@@ -21,6 +23,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
   return (
     <html lang="en">
       <body>
+        <JsonLd data={studioJsonLd(contact)} />
         {children}
         <SiteSound tunes={tunes} />
       </body>

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { og } from "@/lib/seo";
 import Link from "next/link";
 import { Header } from "@/components/Chrome";
 import SiteFooter from "@/components/SiteFooter";
@@ -7,6 +8,8 @@ import TalentForm from "@/components/TalentForm";
 export const metadata: Metadata = {
   title: "Join Our Talent Pool",
   description: "Videographers, photographers, editors, drone, sound and lighting crew across Nigeria: tell Tru Studio what you do and where you're based.",
+  openGraph: og("/stills/s32.jpg"),
+  alternates: { canonical: "/careers/join" },
 };
 
 export default function JoinTalentPoolPage() {

@@ -1,15 +1,18 @@
 import type { Metadata } from "next";
+import { og } from "@/lib/seo";
 import Link from "next/link";
 import { Header } from "@/components/Chrome";
 import SiteFooter from "@/components/SiteFooter";
 import { FilmPanel, FilmRow, Questions, Reviews } from "@/components/Sections";
 import Timeline from "@/components/Timeline";
 import { getContent, whatsappLink } from "@/lib/content";
+import Img from "@/components/Img";
 
 export const metadata: Metadata = {
   title: "Wedding films",
   description: "Yoruba, Igbo, Hausa and white wedding films by Tru Studio, at home and abroad.",
-  openGraph: { images: ["/stills/s5.jpg"] },
+  openGraph: og("/stills/s5.jpg"),
+  alternates: { canonical: "/weddings" },
 };
 export const revalidate = 60;
 
@@ -26,7 +29,7 @@ export default async function WeddingsPage() {
       <Header current="services" />
       <main>
         <section className="photo-hero">
-          <img src="/stills/s5.jpg" alt="A bride at a window in her gown" className="cover hero-media fade-bottom" style={{ objectPosition: "40% 35%" }} />
+          <Img priority sizes="100vw" src="/stills/s5.jpg" alt="A bride at a window in her gown" className="cover hero-media fade-bottom" style={{ objectPosition: "40% 35%" }} />
           <div className="scrim-side" aria-hidden="true" style={{ position: "absolute", inset: 0, background: "linear-gradient(270deg, rgba(14,13,12,0.86) 0%, rgba(14,13,12,0.62) 36%, rgba(14,13,12,0) 64%), linear-gradient(180deg, rgba(14,13,12,0.6) 0%, rgba(14,13,12,0) 20%, rgba(14,13,12,0) 62%, rgba(14,13,12,0.35) 100%)" }} />
           <div className="photo-hero-copy hero-right" style={{ alignSelf: "flex-end", width: "min(620px, 100%)", boxSizing: "content-box" }}>
             <p style={{ margin: 0, fontSize: 15, color: "var(--ink-on-glass)" }}>Wedding films, wherever you are</p>
@@ -50,7 +53,7 @@ export default async function WeddingsPage() {
 
         {lead && (
           <section id="film" className="pad sec" style={{ scrollMarginTop: 80 }}>
-            <FilmPanel film={lead} eyebrow={`Featured wedding${lead.city ? ` · ${lead.city}` : ""}${lead.year ? `, ${lead.year}` : ""}`}>
+            <FilmPanel headingLevel={2} film={lead} eyebrow={`Featured wedding${lead.city ? ` · ${lead.city}` : ""}${lead.year ? `, ${lead.year}` : ""}`}>
               <FilmRow title="More wedding films" films={more} moreHref="/work#wedding" moreLabel="See all wedding films" />
             </FilmPanel>
           </section>
@@ -83,7 +86,7 @@ export default async function WeddingsPage() {
 
         <section id="date" className="date-split" style={{ marginTop: 112, display: "grid", gridTemplateColumns: "7fr 5fr", minHeight: 420, scrollMarginTop: 80 }}>
           <div className="date-img" style={{ position: "relative", overflow: "hidden" }}>
-            <img src="/stills/s47.jpg" alt="A couple in red aso-oke laughing" className="cover" loading="lazy" />
+            <Img src="/stills/s47.jpg" sizes="(max-width: 900px) 100vw, 700px" alt="A couple in red aso-oke laughing" className="cover" loading="lazy" />
           </div>
           <div className="glass-soft date-panel" style={{ padding: "56px var(--gutter)", display: "flex", flexDirection: "column", justifyContent: "center", gap: 24 }}>
             <h2 className="h-display" style={{ fontSize: "clamp(28px, 3vw, 44px)" }}>Is your date still free?</h2>

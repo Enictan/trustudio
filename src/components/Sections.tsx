@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { metaLine, type Film, type Testimonial } from "@/lib/content";
 import ReviewCarousel from "@/components/ReviewCarousel";
+import Img from "@/components/Img";
 
 const PlayDisc = ({ size = 40 }: { size?: number }) => (
   <span style={{ width: size, height: size, flex: "0 0 auto", borderRadius: size / 2, background: "var(--ink)", display: "inline-flex", alignItems: "center", justifyContent: "center" }}>
@@ -11,7 +12,8 @@ const PlayDisc = ({ size = 40 }: { size?: number }) => (
 const filmHref = (f: Film) => `/work?film=${encodeURIComponent(f.id)}`;
 
 /** One film as a single connected panel: story and play button on the picture, credits under it. */
-export function FilmPanel({ film, eyebrow, footer, children }: { film: Film; eyebrow?: string; footer?: React.ReactNode; children?: React.ReactNode }) {
+export function FilmPanel({ film, eyebrow, footer, children, headingLevel = 3 }: { film: Film; eyebrow?: string; footer?: React.ReactNode; children?: React.ReactNode; /** 2 when the panel sits right under the page title */ headingLevel?: 2 | 3 }) {
+  const Title = headingLevel === 2 ? "h2" : "h3";
   const credits = [
     film.planner && ["Planner", film.planner],
     film.crew && ["Crew", film.crew],
@@ -21,11 +23,11 @@ export function FilmPanel({ film, eyebrow, footer, children }: { film: Film; eye
   return (
     <article aria-label={film.title} className="glass-soft" style={{ borderRadius: 18, overflow: "hidden" }}>
       <div className="film-frame">
-        {film.poster_url && <img src={film.poster_url} alt={`Still from ${film.title}`} className="cover" />}
+        {film.poster_url && <Img src={film.poster_url} sizes="(max-width: 900px) 100vw, 1200px" alt={`Still from ${film.title}`} className="cover" />}
         <div className="film-scrim" aria-hidden="true" />
         <div className="film-copy">
           <span style={{ fontSize: 14, color: "var(--ink-on-glass)" }}>{eyebrow ?? metaLine(film)}</span>
-          <h3 className="h-display">{film.title}</h3>
+          <Title className="h-display">{film.title}</Title>
           {film.story && <p style={{ margin: 0, fontSize: 18, lineHeight: 1.55, color: "var(--ink-on-glass)" }}>{film.story}</p>}
           <Link href={filmHref(film)} className="glass" style={{ alignSelf: "flex-start", borderRadius: 999, padding: "0 22px 0 8px", minHeight: 48, display: "inline-flex", alignItems: "center", gap: 10, fontSize: 15, fontWeight: 500 }}>
             <PlayDisc />{film.video_url ? "Play the film" : "About this film"}
@@ -58,7 +60,7 @@ export function FilmRow({ title, films, moreHref, moreLabel }: { title: string; 
         {films.map((f) => (
           <Link key={f.id} href={filmHref(f)} style={{ display: "flex", flexDirection: "column", gap: 12 }}>
             <span style={{ position: "relative", display: "block", borderRadius: 10, overflow: "hidden", aspectRatio: "16 / 10", background: "var(--surface-raised)" }}>
-              {f.poster_url && <img src={f.poster_url} alt="" className="cover" loading="lazy" />}
+              {f.poster_url && <Img src={f.poster_url} sizes="(max-width: 900px) 75vw, 400px" alt="" className="cover" loading="lazy" />}
               <span className="scrim-bottom" />
               <span className="glass" aria-hidden="true" style={{ position: "absolute", left: 12, bottom: 12, width: 40, height: 40, borderRadius: 20, display: "inline-flex", alignItems: "center", justifyContent: "center" }}>
                 <svg width="11" height="13" viewBox="0 0 11 13"><path d="M1 .5l9.5 6-9.5 6z" fill="#F2EDE4" /></svg>
@@ -145,7 +147,7 @@ export function PhotoBand({ id, img, alt, children, side = "right", imgPos = "40
   const dir = side === "right" ? "270deg" : "90deg";
   return (
     <section id={id} className="enq-band" style={{ position: "relative", marginTop: 112, minHeight, overflow: "hidden", display: "flex", alignItems: "center", justifyContent: side === "right" ? "flex-end" : "flex-start", scrollMarginTop: 80 }}>
-      <img src={img} alt={alt} className={narrowImg ? "side-img band-img" : "band-img"} style={{ position: "absolute", top: 0, [side === "right" ? "left" : "right"]: 0, width: narrowImg ? "78%" : "100%", height: "100%", objectFit: "cover", objectPosition: imgPos }} loading="lazy" />
+      <Img src={img} sizes="100vw" alt={alt} className={narrowImg ? "side-img band-img" : "band-img"} style={{ position: "absolute", top: 0, [side === "right" ? "left" : "right"]: 0, width: narrowImg ? "78%" : "100%", height: "100%", objectFit: "cover", objectPosition: imgPos }} loading="lazy" />
       <div className="scrim-side" aria-hidden="true" style={{ position: "absolute", inset: 0, background: `linear-gradient(${dir}, rgba(14,13,12,0.55) 0%, rgba(14,13,12,0.25) 35%, rgba(14,13,12,0) 60%)` }} />
       <div className="hero-right" style={{ position: "relative", width: "min(560px, 100%)", boxSizing: "content-box", padding: "88px var(--gutter)", display: "flex", flexDirection: "column", gap: 18 }}>
         {children}

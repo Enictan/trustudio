@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { og } from "@/lib/seo";
 import { Header } from "@/components/Chrome";
 import SiteFooter from "@/components/SiteFooter";
 import JobBoard from "@/components/JobBoard";
@@ -8,6 +9,8 @@ import { getContent } from "@/lib/content";
 export const metadata: Metadata = {
   title: "Careers",
   description: "Internships, careers, freelance work and gigs at Tru Studio: editors, shooters, sound, producers and more.",
+  openGraph: og("/stills/s20.jpg"),
+  alternates: { canonical: "/careers" },
 };
 export const revalidate = 60;
 

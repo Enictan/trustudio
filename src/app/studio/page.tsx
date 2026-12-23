@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { og } from "@/lib/seo";
 import Link from "next/link";
 import { Header } from "@/components/Chrome";
 import SiteFooter from "@/components/SiteFooter";
@@ -6,8 +7,9 @@ import { Questions, Reviews } from "@/components/Sections";
 import Timeline from "@/components/Timeline";
 import { getContent } from "@/lib/content";
 import { CREW, STATS } from "@/lib/studio";
+import Img from "@/components/Img";
 
-export const metadata: Metadata = { title: "Studio", description: "The people behind Tru Studio, and how we make films and sound." };
+export const metadata: Metadata = { title: "Studio", description: "The people behind Tru Studio, and how we make films and sound.", openGraph: og("/stills/s14.jpg"), alternates: { canonical: "/studio" } };
 export const revalidate = 60;
 
 export default async function StudioPage() {
@@ -33,7 +35,7 @@ export default async function StudioPage() {
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(170px, 1fr))", gap: 16 }}>
             {CREW.map((c) => (
               <div key={c.name} style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-                <img src={c.photo} alt={c.name} loading="lazy" style={{ width: "100%", aspectRatio: "4 / 5", objectFit: "cover", borderRadius: 14 }} />
+                <Img src={c.photo} sizes="(max-width: 900px) 50vw, 260px" alt={c.name} loading="lazy" style={{ width: "100%", aspectRatio: "4 / 5", objectFit: "cover", borderRadius: 14 }} />
                 <div>
                   <div style={{ fontSize: 16, fontWeight: 500 }}>{c.name}</div>
                   <div style={{ marginTop: 2, fontSize: 14, color: "var(--stone)" }}>{c.role}</div>

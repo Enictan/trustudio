@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
+import { og } from "@/lib/seo";
 import { Header } from "@/components/Chrome";
 import SiteFooter from "@/components/SiteFooter";
 import EnquiryForm from "@/components/EnquiryForm";
 import ContactIcons from "@/components/ContactIcons";
 import { getContent, whatsappLink } from "@/lib/content";
 
-export const metadata: Metadata = { title: "Enquire", description: "Tell Tru Studio about your wedding, brand film, live event or sound mix." };
+export const metadata: Metadata = { title: "Enquire", description: "Tell Tru Studio about your wedding, brand film, live event or sound mix.", openGraph: og("/stills/s47-wide.jpg"), alternates: { canonical: "/enquire" } };
 export const revalidate = 60;
 
 export default async function EnquirePage({ searchParams }: { searchParams: Promise<{ type?: string }> }) {

@@ -5,6 +5,7 @@ import { Header } from "@/components/Chrome";
 import SiteFooter from "@/components/SiteFooter";
 import ApplyForm from "@/components/ApplyForm";
 import { getContent, jobKindLabel, shortDate } from "@/lib/content";
+import { JsonLd, jobJsonLd, og } from "@/lib/seo";
 
 export const revalidate = 60;
 
@@ -16,7 +17,8 @@ async function findJob(slug: string) {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const job = await findJob((await params).slug);
   if (!job) notFound();
-  return { title: `${job.title} (${jobKindLabel(job.kind)})`, description: job.summary ?? `Apply to work with Tru Studio as ${job.title}.` };
+  const description = job.summary ?? `Apply to work with Tru Studio as ${job.title}.`;
+  return { title: `${job.title} (${jobKindLabel(job.kind)})`, description, openGraph: og("/stills/s20.jpg", `${job.title} · Tru Studio`, description), alternates: { canonical: `/careers/${job.slug}` } };
 }
 
 /** "One point per line" text from the dashboard, as a list. */
@@ -38,6 +40,7 @@ export default async function JobPage({ params }: { params: Promise<{ slug: stri
   return (
     <>
       <Header overlay={false} />
+      <JsonLd data={jobJsonLd(job)} />
       <main className="pad job-page">
         <article className="job-body">
           <Link href="/careers" className="text-link" style={{ fontSize: 14 }}>All openings</Link>

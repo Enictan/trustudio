@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Header } from "@/components/Chrome";
 import SiteFooter from "@/components/SiteFooter";
@@ -7,6 +8,7 @@ import { PhotoBand, Reviews } from "@/components/Sections";
 import Timeline from "@/components/Timeline";
 import { getContent, mmss, whatsappLink } from "@/lib/content";
 import { STATS, CLIENTS } from "@/lib/studio";
+import Img from "@/components/Img";
 
 export const revalidate = 60;
 
@@ -19,6 +21,8 @@ const SERVICES = [
 
 const BARS = [30, 55, 80, 45, 70, 100, 60, 40, 75, 90, 50, 65, 35, 85, 55, 30, 60, 45, 70, 40];
 
+export const metadata: Metadata = { alternates: { canonical: "/" } };
+
 export default async function Home() {
   const { films, mixes, testimonials, contact } = await getContent();
   const wa = whatsappLink(contact.phone, "Hi Tru Studio, I'd like to talk about a project.");
@@ -29,7 +33,7 @@ export default async function Home() {
       <Header current="home" />
       <main>
         <section className="photo-hero">
-          <HeroVideo src="/reel-loop.mp4" poster="/stills/hero.jpg" alt="Moments from Tru Studio films" />
+          <HeroVideo src="/reel-loop.mp4" portraitSrc="/reel-loop-portrait.mp4" poster="/stills/hero.jpg" alt="Moments from Tru Studio films" />
           <div className="scrim-side" aria-hidden="true" style={{ position: "absolute", inset: 0, background: "linear-gradient(90deg, rgba(14,13,12,0.8) 0%, rgba(14,13,12,0.4) 40%, rgba(14,13,12,0) 65%), linear-gradient(180deg, rgba(14,13,12,0.6) 0%, rgba(14,13,12,0) 20%, rgba(14,13,12,0) 60%, rgba(14,13,12,0.35) 100%)" }} />
           <div className="photo-hero-copy" style={{ maxWidth: 760 }}>
             <p style={{ margin: 0, fontSize: 15, color: "var(--ink-on-glass)" }}>Film and sound studio · Filming worldwide</p>
@@ -64,7 +68,7 @@ export default async function Home() {
           <div className="svc">
             {SERVICES.map((s, i) => (
               <Link key={s.title} href={s.href} style={{ minHeight: 250 }}>
-                <img src={s.img} alt={s.alt} className="cover" loading="lazy" />
+                <Img src={s.img} sizes="(max-width: 900px) 100vw, 600px" alt={s.alt} className="cover" loading="lazy" />
                 <span aria-hidden="true" style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(14,13,12,0) 40%, rgba(14,13,12,0.88) 100%)" }} />
                 <span style={{ position: "absolute", left: 20, right: 20, bottom: 18, display: "flex", flexDirection: "column", gap: 4 }}>
                   <span style={{ fontSize: i === 0 ? 28 : 20, fontWeight: 500, letterSpacing: "-0.01em" }}>{s.title}</span>

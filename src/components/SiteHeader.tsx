@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { GROUPS, type Current, type MenuGroup } from "@/lib/site";
+import Img from "@/components/Img";
 
 export type HeaderFilm = { title: string; meta: string; poster: string | null; href: string };
 export type HeaderMix = { title: string; meta: string };
@@ -86,7 +87,7 @@ export default function SiteHeader({ current, overlay = true, whatsapp, instagra
         >
           <div style={{ flex: "1 1 0", display: "flex" }}>
             <Link href="/" aria-label="Tru Studio home" style={{ display: "inline-flex", alignItems: "center", minHeight: 44 }}>
-              <img src="/logo_white.png" alt="Tru Studio" style={{ height: scrolled ? 26 : 30, width: "auto", transition: "height 0.3s ease" }} />
+              <Img src="/logo_white.png" sizes="128px" alt="Tru Studio" style={{ height: scrolled ? 26 : 30, width: "auto", transition: "height 0.3s ease" }} />
             </Link>
           </div>
           <nav aria-label="Main" className="hidden lg:flex" style={{ alignItems: "center", gap: 2 }}>
@@ -121,7 +122,7 @@ export default function SiteHeader({ current, overlay = true, whatsapp, instagra
       {menu && (
         <div role="dialog" aria-modal="true" aria-label="Menu" style={{ position: "fixed", inset: 0, zIndex: 60, background: "var(--ground)", display: "flex", flexDirection: "column", padding: "14px 20px 24px", overflowY: "auto" }}>
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-            <img src="/logo_white.png" alt="Tru Studio" style={{ height: 28, width: "auto" }} />
+            <Img src="/logo_white.png" sizes="128px" alt="Tru Studio" style={{ height: 28, width: "auto" }} />
             <button type="button" className="icon-btn btn-outline" aria-label="Close menu" onClick={() => setMenu(false)} autoFocus>
               <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M1.5 1.5l11 11M12.5 1.5l-11 11" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>
             </button>
@@ -170,7 +171,7 @@ function WorkPanel({ featured, close }: { featured?: HeaderFilm | null; close: (
       <div>{g.items.map((it, i) => <MenuLink key={it.label} {...it} close={close} highlight={i === 0} />)}</div>
       {featured && (
         <Link href={featured.href} onClick={close} style={{ position: "relative", display: "block", borderRadius: 20, overflow: "hidden", minHeight: 280, background: "var(--surface-raised)" }}>
-          {featured.poster && <img src={featured.poster} alt="" className="cover" />}
+          {featured.poster && <Img src={featured.poster} sizes="320px" alt="" className="cover" />}
           <span className="scrim-bottom" />
           <span style={{ position: "absolute", left: 16, right: 16, bottom: 14, display: "flex", flexDirection: "column", gap: 2 }}>
             <span style={{ fontSize: 17, fontWeight: 600 }}>{featured.title}</span>

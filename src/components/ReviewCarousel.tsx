@@ -79,7 +79,7 @@ export default function ReviewCarousel({ reviews }: { reviews: Testimonial[] }) 
           <button type="button" className="rv-arrow" aria-label="Previous review" onClick={() => step(-1)}>
             <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" stroke="currentColor" strokeWidth="1.6" fill="none" strokeLinecap="round" strokeLinejoin="round" /></svg>
           </button>
-          {n > 12 ? (
+          {n > 8 ? (
             <span className="rv-count" aria-live="off">{i + 1} / {n}</span>
           ) : (
           <div className="rv-dots">
@@ -102,7 +102,7 @@ export default function ReviewCarousel({ reviews }: { reviews: Testimonial[] }) 
 
 function Stars() {
   return (
-    <div className="rv-stars" aria-label="5 out of 5">
+    <div className="rv-stars" role="img" aria-label="5 out of 5 stars">
       {Array.from({ length: 5 }).map((_, k) => (
         <svg key={k} width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 .8l1.9 4 4.3.5-3.2 3 .9 4.3L7 10.4l-3.9 2.2.9-4.3-3.2-3 4.3-.5z" fill="currentColor" /></svg>
       ))}

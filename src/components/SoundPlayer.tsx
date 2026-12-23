@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { mmss, type Mix } from "@/lib/content";
+import Img from "@/components/Img";
 
 const MOODS = ["All", "Cinematic", "Afro", "Celebration", "Emotional", "Ambient"];
 
@@ -168,7 +169,7 @@ export default function SoundPlayer({ tracks }: { tracks: Track[] }) {
       <section className="pad" style={{ paddingTop: 28 }}>
         <div id="featured-mix" className="glass-soft np">
           <div className="np-cover">
-            {cur.cover ? <img src={cur.cover} alt="" className="cover" /> : <span className="cover" style={{ background: "rgba(242,237,228,0.06)" }} />}
+            {cur.cover ? <Img src={cur.cover} sizes="96px" alt="" className="cover" /> : <span className="cover" style={{ background: "rgba(242,237,228,0.06)" }} />}
           </div>
           <div className="np-info">
             <span style={{ fontSize: 12, color: "var(--muted)" }}>{meta}</span>
@@ -225,9 +226,9 @@ export default function SoundPlayer({ tracks }: { tracks: Track[] }) {
           </div>
           <div className="mix-grid">
             {list.map(({ t, i }) => (
-              <button key={t.id} type="button" className={`glass-soft mix-card${i === sel ? " is-on" : ""}`} onClick={() => pick(i)} aria-label={`Play ${t.title}`}>
+              <button key={t.id} type="button" className={`glass-soft mix-card${i === sel ? " is-on" : ""}`} onClick={() => pick(i)} aria-pressed={i === sel}>
                 <span style={{ position: "relative", width: 48, height: 48, flex: "0 0 auto", borderRadius: 10, overflow: "hidden", background: "rgba(242,237,228,0.05)" }}>
-                  {t.cover && <img src={t.cover} alt="" className="cover" loading="lazy" />}
+                  {t.cover && <Img src={t.cover} sizes="120px" alt="" className="cover" loading="lazy" />}
                   <span style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", background: "rgba(14,13,12,0.25)" }}>
                     {i === sel && playing ? <Pause size={12} fill="#F2EDE4" /> : <Play size={11} fill="#F2EDE4" />}
                   </span>

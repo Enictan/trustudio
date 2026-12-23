@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import FilmPlayer from "@/components/FilmPlayer";
 import { CATEGORY_LABEL, metaLine, type Film, type FilmCategory } from "@/lib/content";
+import Img from "@/components/Img";
 
 const ORDER: FilmCategory[] = ["wedding", "brands", "film", "live", "birthday", "burial"];
 const REEL: Film = { id: "reel", title: "Tru Studio reel", category: "wedding", kind: "Showreel", city: null, year: null, story: "A few moments from the films we've made.", poster_url: "/stills/hero.jpg", video_url: "/reel.mp4", planner: null, crew: null, featured: false };
@@ -47,7 +48,7 @@ export default function WorkBrowser({ films, initialFilm }: { films: Film[]; ini
     <>
       {featured && (
         <section className="framed work-hero" style={{ position: "relative", overflow: "hidden" }}>
-          {featured.poster_url && <img src={featured.poster_url} alt={`Still from ${featured.title}`} className="cover hero-media fade-bottom" />}
+          {featured.poster_url && <Img priority sizes="100vw" src={featured.poster_url} alt={`Still from ${featured.title}`} className="cover hero-media fade-bottom" />}
           <div aria-hidden="true" style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(14,13,12,0.7) 0%, rgba(14,13,12,0) 28%)" }} />
           <span className="scrim-left" />
           <div style={{ position: "absolute", left: "clamp(20px, 3vw, 44px)", bottom: 40, width: "min(500px, calc(100% - 40px))", display: "flex", flexDirection: "column", gap: 14 }}>
@@ -74,8 +75,8 @@ export default function WorkBrowser({ films, initialFilm }: { films: Film[]; ini
             <h2 className="h-section" style={{ padding: "0 var(--gutter)", fontSize: 22 }}>{row.title}</h2>
             <div className="row-scroll">
               {row.items.map((f) => (
-                <button key={`${row.id}-${f.id}`} type="button" className="poster" onClick={() => show(f.id)} aria-label={`${f.title}, ${metaLine(f)}`}>
-                  {f.poster_url && <img src={f.poster_url} alt="" className="cover" loading="lazy" />}
+                <button key={`${row.id}-${f.id}`} type="button" className="poster" onClick={() => show(f.id)}>
+                  {f.poster_url && <Img src={f.poster_url} sizes="(max-width: 900px) 65vw, 380px" alt="" className="cover" loading="lazy" />}
                   <span className="scrim-bottom" />
                   <span style={{ position: "absolute", left: 16, right: 16, bottom: 14, display: "flex", flexDirection: "column", gap: 2 }}>
                     <span style={{ fontSize: 16, fontWeight: 600, letterSpacing: "-0.01em" }}>{f.title}</span>
@@ -98,7 +99,7 @@ export default function WorkBrowser({ films, initialFilm }: { films: Film[]; ini
                 <FilmPlayer url={open.video_url} title={open.title} />
               ) : (
                 <>
-                  {open.poster_url && <img src={open.poster_url} alt="" className="cover" />}
+                  {open.poster_url && <Img src={open.poster_url} sizes="(max-width: 900px) 100vw, 960px" alt="" className="cover" />}
                   {open.video_url && (
                     <button type="button" className="glass icon-btn" aria-label={`Play ${open.title}`} onClick={() => setPlaying(true)} style={{ position: "absolute", left: "50%", top: "50%", transform: "translate(-50%, -50%)", width: 84, height: 84, borderRadius: 42 }}>
                       <svg width="22" height="26" viewBox="0 0 22 26" aria-hidden="true"><path d="M3 1.5l18 11.5-18 11.5z" fill="#F2EDE4" /></svg>
@@ -129,7 +130,7 @@ export default function WorkBrowser({ films, initialFilm }: { films: Film[]; ini
                   <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: 12 }}>
                     {more.map((m) => (
                       <button key={m.id} type="button" className="poster" onClick={() => show(m.id)} aria-label={`${m.title}, ${metaLine(m)}`} style={{ flex: "none", width: "100%", borderRadius: 18 }}>
-                        {m.poster_url && <img src={m.poster_url} alt="" className="cover" loading="lazy" />}
+                        {m.poster_url && <Img src={m.poster_url} sizes="(max-width: 900px) 50vw, 320px" alt="" className="cover" loading="lazy" />}
                         <span className="scrim-bottom" />
                         <span style={{ position: "absolute", left: 14, right: 14, bottom: 10, fontSize: 14, fontWeight: 600 }}>{m.title}</span>
                       </button>
