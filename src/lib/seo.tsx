@@ -5,7 +5,8 @@ export const SITE = "https://www.thetrustudio.com";
 
 /** Link-preview settings for a page: its own photo, plus the details every page shares. */
 export function og(image: string, title?: string, description?: string): NonNullable<Metadata["openGraph"]> {
-  return { type: "website", siteName: "Tru Studio", locale: "en_NG", images: [{ url: image, width: 1920, height: 1080 }], ...(title ? { title } : {}), ...(description ? { description } : {}) };
+  const size = image.startsWith("/og/") ? { width: 1200, height: 630 } : image.startsWith("/stills/") ? { width: 1920, height: 1080 } : {};
+  return { type: "website", siteName: "Tru Studio", locale: "en_NG", images: [{ url: image, ...size }], ...(title ? { title } : {}), ...(description ? { description } : {}) };
 }
 
 /** What Google reads about the studio itself (shown on every page). */

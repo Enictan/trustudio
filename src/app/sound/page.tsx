@@ -11,20 +11,21 @@ const DESCRIPTION = "Mixes, music edits and audio post from the Tru Studio edit 
 /** A shared mix (/sound?mix=<id>) previews with its own title and cover. */
 export async function generateMetadata({ searchParams }: { searchParams: Promise<{ mix?: string }> }): Promise<Metadata> {
   const id = (await searchParams).mix;
-  if (!id) return { title: "Sound", description: DESCRIPTION, openGraph: og("/stills/s29.jpg"), alternates: { canonical: "/sound" } };
+  if (!id) return { title: "Sound", description: DESCRIPTION, openGraph: og("/og/mix", "Sound · Tru Studio", DESCRIPTION), twitter: { card: "summary_large_image", images: ["/og/mix"] }, alternates: { canonical: "/sound" } };
   const { mixes, films } = await getContent();
   const m = mixes.find((x) => x.id === id && x.audio_url);
-  if (!m) return { title: "Sound", description: DESCRIPTION, openGraph: og("/stills/s29.jpg"), alternates: { canonical: "/sound" } };
+  if (!m) return { title: "Sound", description: DESCRIPTION, openGraph: og("/og/mix", "Sound · Tru Studio", DESCRIPTION), twitter: { card: "summary_large_image", images: ["/og/mix"] }, alternates: { canonical: "/sound" } };
   const film = films.find((f) => f.id === m.film_id);
-  const cover = m.cover_url ?? film?.poster_url ?? null;
+  // Its own cover if it has one; otherwise the Tru Studio note card with its title.
+  const cover = m.cover_url ?? `/og/mix?id=${encodeURIComponent(m.id)}`;
   const scored = film?.title ?? m.film_title;
   const description = m.story ?? (scored ? `A Tru Studio mix made for ${scored}.` : "A mix from the Tru Studio edit suite.");
   return {
     title: `${m.title} · Sound`,
     description,
-    openGraph: og(cover ?? "/stills/s29.jpg", `${m.title} · Tru Studio`, description),
+    openGraph: og(cover, `${m.title} · Tru Studio`, description),
     alternates: { canonical: "/sound" },
-    twitter: { card: "summary_large_image", title: `${m.title} · Tru Studio`, description, ...(cover ? { images: [cover] } : {}) },
+    twitter: { card: "summary_large_image", title: `${m.title} · Tru Studio`, description, images: [cover] },
   };
 }
 export const revalidate = 60;
@@ -42,7 +43,7 @@ export default async function SoundPage() {
     .filter((m) => m.audio_url)
     .map((m) => {
       const film = films.find((f) => f.id === m.film_id);
-      return { ...m, cover: m.cover_url ?? film?.poster_url ?? null, scoredFor: film?.title ?? m.film_title, filmHref: film ? `/work?film=${encodeURIComponent(film.id)}` : null };
+      return { ...m, cover: m.cover_url ?? "/sound-cover.jpg", scoredFor: film?.title ?? m.film_title, filmHref: film ? `/work?film=${encodeURIComponent(film.id)}` : null };
     });
   const filmCount = new Set(tracks.map((t) => t.scoredFor).filter(Boolean)).size;
   const wa = whatsappLink(contact.phone, "Hi Tru Studio, I'd like a sound made.");
