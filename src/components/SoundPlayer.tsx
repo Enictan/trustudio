@@ -45,6 +45,14 @@ function visitorId(): string {
     return v;
   } catch { return ""; }
 }
+/** A short code that changes when what a mix's share preview shows changes. */
+function previewVersion(t: Mix): string {
+  const src = [t.title, t.cover_url ?? "", t.story ?? ""].join("|");
+  let h = 5381;
+  for (let i = 0; i < src.length; i++) h = ((h << 5) + h + src.charCodeAt(i)) | 0;
+  return (h >>> 0).toString(36).slice(0, 5);
+}
+
 /** The download address: Supabase storage serves the file as a download when asked with ?download=<name>. */
 function downloadHref(t: Mix): string | null {
   if (!t.allow_download || !t.audio_url) return null;
@@ -92,7 +100,9 @@ export default function SoundPlayer({ tracks }: { tracks: Track[] }) {
   }, [toast]);
 
   async function share(t: Track) {
-    const url = `${window.location.origin}/sound?mix=${t.id}`;
+    // &v= changes whenever the mix's title, cover or story changes, so WhatsApp and other apps
+    // fetch a fresh preview instead of reusing one they saved from an earlier share.
+    const url = `${window.location.origin}/sound?mix=${t.id}&v=${previewVersion(t)}`;
     const title = `${t.title} · Tru Studio`;
     try {
       if (navigator.share) { await navigator.share({ title, text: t.scoredFor ? `${t.title}, made for ${t.scoredFor}` : t.title, url }); return; }
