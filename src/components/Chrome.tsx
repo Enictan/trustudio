@@ -1,5 +1,5 @@
 import SiteHeader from "@/components/SiteHeader";
-import { getContent, metaLine, mmss, whatsappLink } from "@/lib/content";
+import { filmPath, getContent, metaLine, mmss, whatsappLink } from "@/lib/content";
 import type { Current } from "@/lib/site";
 
 /** The header with what its menus show (featured film, latest mix) filled in from the dashboard. */
@@ -13,7 +13,7 @@ export async function Header({ current, overlay = true }: { current?: Current; o
       overlay={overlay}
       whatsapp={whatsappLink(contact.phone, "Hi Tru Studio, I'd like to talk about a film.")}
       instagram={contact.instagram}
-      featured={f ? { title: f.title, meta: metaLine(f), poster: f.poster_url, href: `/work?film=${encodeURIComponent(f.id)}` } : null}
+      featured={f ? { title: f.title, meta: metaLine(f), poster: f.poster_url, href: filmPath(f) } : null}
       mix={m ? { title: m.title, meta: [m.mood, mmss(m.duration_sec)].filter(Boolean).join(" · ") } : null}
     />
   );

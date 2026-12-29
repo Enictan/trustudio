@@ -5,8 +5,9 @@ import { useEffect } from "react";
 /** Plays a film link: YouTube, Vimeo or a direct video file. While it is open, the site music steps aside. */
 export default function FilmPlayer({ url, title }: { url: string; title: string }) {
   useEffect(() => {
+    document.documentElement.dataset.film = "open"; // for music that hasn't started yet
     window.dispatchEvent(new Event("ts-film-open"));
-    return () => { window.dispatchEvent(new Event("ts-film-close")); };
+    return () => { delete document.documentElement.dataset.film; window.dispatchEvent(new Event("ts-film-close")); };
   }, []);
   const yt = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{11})/);
   const vimeo = url.match(/vimeo\.com\/(?:video\/)?(\d+)/);

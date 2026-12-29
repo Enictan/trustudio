@@ -17,6 +17,8 @@ export type Film = {
   planner: string | null;
   crew: string | null;
   featured: boolean;
+  /** When it was added in the dashboard (Google asks for a date on every video). */
+  created_at?: string | null;
 };
 
 export type Mix = {
@@ -96,6 +98,30 @@ const KIND_DEFAULT: Record<FilmCategory, string> = { wedding: "Wedding", brands:
 /** "Wedding · Akure · 2025" */
 export function metaLine(f: Pick<Film, "kind" | "category" | "city" | "year">): string {
   return [f.kind || KIND_DEFAULT[f.category], f.city, f.year].filter(Boolean).join(" · ");
+}
+
+/** The film's own page: /films/ile-oko-ya-4f2c81aa. The end of its id keeps the address working if the title changes. */
+export function filmPath(f: Pick<Film, "id" | "title">): string {
+  const words = f.title.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/&/g, " and ").replace(/['’]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60).replace(/-+$/, "");
+  const tail = /^[0-9a-f]{8}-/.test(f.id) ? f.id.slice(0, 8) : "";
+  return `/films/${[words, tail].filter(Boolean).join("-") || f.id}`;
+}
+/** The film an address points to, even when its title has changed since. */
+export function filmFromSlug(films: Film[], slug: string): Film | undefined {
+  const tail = slug.match(/(?:^|-)([0-9a-f]{8})$/)?.[1];
+  return films.find((f) => filmPath(f) === `/films/${slug}`) ?? (tail ? films.find((f) => f.id.startsWith(`${tail}-`)) : undefined);
+}
+/** "Wedding film", "Live event film"… for titles and descriptions. */
+export function filmKind(f: Pick<Film, "kind" | "category">): string {
+  const k = f.kind || { wedding: "Wedding", brands: "Brand", film: "Short", live: "Live event", birthday: "Birthday", burial: "Burial" }[f.category];
+  return /film|documentary|video|reel|stream/i.test(k) ? k : `${k} film`;
+}
+/** One or two plain sentences about a film, for Google and link previews. */
+export function filmSummary(f: Film): string {
+  const where = [f.city && `in ${f.city}`, f.year].filter(Boolean).join(", ");
+  const first = `${f.title}: a ${filmKind(f).toLowerCase()}${where ? ` ${where}` : ""} by Tru Studio, Lagos.`;
+  const all = f.story ? `${first} ${f.story}` : first;
+  return all.length <= 180 ? all : `${all.slice(0, 177).replace(/\s+\S*$/, "")}…`;
 }
 
 export function mmss(sec: number | null): string | null {

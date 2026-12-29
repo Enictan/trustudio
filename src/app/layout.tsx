@@ -8,10 +8,12 @@ import { JsonLd, og, studioJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.thetrustudio.com"),
-  title: { default: "Tru Studio · Everything starts with a story", template: "%s · Tru Studio" },
-  description: "Wedding, brand, documentary and live films, filmed wherever the story is.",
+  title: { default: "Tru Studio · Wedding Videographer & Film Studio in Lagos", template: "%s · Tru Studio" },
+  description: "Tru Studio is a film and sound studio in Lagos, Nigeria. Wedding films, corporate event videos, brand films, documentaries and livestreams, at home and abroad.",
   openGraph: og("/stills/hero.jpg"),
   twitter: { card: "summary_large_image" },
+  // Google Search Console's "HTML tag" check: paste its code into this Vercel setting.
+  ...(process.env.GOOGLE_SITE_VERIFICATION ? { verification: { google: process.env.GOOGLE_SITE_VERIFICATION } } : {}),
 };
 
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

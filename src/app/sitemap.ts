@@ -1,19 +1,22 @@
 import type { MetadataRoute } from "next";
-import { getContent } from "@/lib/content";
-import { SITE } from "@/lib/seo";
+import { filmPath, filmSummary, getContent } from "@/lib/content";
+import { SITE, videoSource } from "@/lib/seo";
+import { SERVICE_PAGES } from "@/lib/services";
 
-// Every page Google should know about, including each open job.
+// Every page Google should know about: the main pages, each film (with its video), each kind of work we have films for, and open jobs.
 export const revalidate = 3600;
+const xml = (t: string) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const { jobs } = await getContent();
-  const now = new Date();
-  const pages: [string, number, MetadataRoute.Sitemap[number]["changeFrequency"]][] = [
-    ["/", 1, "weekly"], ["/weddings", 0.9, "weekly"], ["/work", 0.9, "weekly"], ["/sound", 0.8, "weekly"],
-    ["/studio", 0.7, "monthly"], ["/enquire", 0.8, "monthly"], ["/careers", 0.6, "weekly"], ["/careers/join", 0.5, "monthly"],
-  ];
+  const { jobs, films } = await getContent();
+  const services = SERVICE_PAGES.filter((s) => films.some((f) => f.category === s.category));
+  const pages: [string, number][] = [["/", 1], ["/weddings", 0.9], ["/work", 0.9], ...services.map((s) => [`/${s.slug}`, 0.8] as [string, number]), ["/sound", 0.8], ["/studio", 0.7], ["/enquire", 0.8], ["/careers", 0.6], ["/careers/join", 0.5]];
   return [
-    ...pages.map(([path, priority, changeFrequency]) => ({ url: `${SITE}${path}`, lastModified: now, changeFrequency, priority })),
-    ...jobs.map((j) => ({ url: `${SITE}/careers/${j.slug}`, lastModified: new Date(j.created_at), changeFrequency: "weekly" as const, priority: 0.5 })),
+    ...pages.map(([path, priority]) => ({ url: `${SITE}${path}`, priority })),
+    ...films.map((f) => {
+      const v = f.video_url && f.poster_url ? videoSource(f.video_url) : null, poster = f.poster_url?.startsWith("/") ? `${SITE}${f.poster_url}` : f.poster_url;
+      return { url: `${SITE}${filmPath(f)}`, priority: 0.7, ...(v ? { videos: [{ title: xml(f.title), thumbnail_loc: xml(poster!), description: xml(filmSummary(f)), ...(v.file ? { content_loc: xml(v.file) } : { player_loc: xml(v.player!) }) }] } : {}) };
+    }),
+    ...jobs.map((j) => ({ url: `${SITE}/careers/${j.slug}`, lastModified: new Date(j.created_at), priority: 0.5 })),
   ];
 }

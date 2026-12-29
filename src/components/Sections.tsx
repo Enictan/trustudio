@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { metaLine, type Film, type Testimonial } from "@/lib/content";
+import { filmPath, metaLine, type Film, type Testimonial } from "@/lib/content";
 import ReviewCarousel from "@/components/ReviewCarousel";
 import Img from "@/components/Img";
 
@@ -8,8 +8,6 @@ const PlayDisc = ({ size = 40 }: { size?: number }) => (
     <svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><path d="M1 .5l10.5 6.5-10.5 6.5z" fill="#0E0D0C" /></svg>
   </span>
 );
-
-const filmHref = (f: Film) => `/work?film=${encodeURIComponent(f.id)}`;
 
 /** One film as a single connected panel: story and play button on the picture, credits under it. */
 export function FilmPanel({ film, eyebrow, footer, children, headingLevel = 3 }: { film: Film; eyebrow?: string; footer?: React.ReactNode; children?: React.ReactNode; /** 2 when the panel sits right under the page title */ headingLevel?: 2 | 3 }) {
@@ -29,7 +27,7 @@ export function FilmPanel({ film, eyebrow, footer, children, headingLevel = 3 }:
           <span style={{ fontSize: 14, color: "var(--ink-on-glass)" }}>{eyebrow ?? metaLine(film)}</span>
           <Title className="h-display">{film.title}</Title>
           {film.story && <p style={{ margin: 0, fontSize: 18, lineHeight: 1.55, color: "var(--ink-on-glass)" }}>{film.story}</p>}
-          <Link href={filmHref(film)} className="glass" style={{ alignSelf: "flex-start", borderRadius: 999, padding: "0 22px 0 8px", minHeight: 48, display: "inline-flex", alignItems: "center", gap: 10, fontSize: 15, fontWeight: 500 }}>
+          <Link href={`${filmPath(film)}${film.video_url ? "#play" : ""}`} className="glass" style={{ alignSelf: "flex-start", borderRadius: 999, padding: "0 22px 0 8px", minHeight: 48, display: "inline-flex", alignItems: "center", gap: 10, fontSize: 15, fontWeight: 500 }}>
             <PlayDisc />{film.video_url ? "Play the film" : "About this film"}
           </Link>
         </div>
@@ -58,7 +56,7 @@ export function FilmRow({ title, films, moreHref, moreLabel }: { title: string; 
       </div>
       <div className="grid-4">
         {films.map((f) => (
-          <Link key={f.id} href={filmHref(f)} style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+          <Link key={f.id} href={filmPath(f)} style={{ display: "flex", flexDirection: "column", gap: 12 }}>
             <span style={{ position: "relative", display: "block", borderRadius: 10, overflow: "hidden", aspectRatio: "16 / 10", background: "var(--surface-raised)" }}>
               {f.poster_url && <Img src={f.poster_url} sizes="(max-width: 900px) 75vw, 400px" alt="" className="cover" loading="lazy" />}
               <span className="scrim-bottom" />

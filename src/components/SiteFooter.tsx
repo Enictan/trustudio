@@ -19,7 +19,7 @@ export default async function SiteFooter() {
         <div className="foot-grid">
           <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
             <Img src="/logo_white.png" sizes="128px" loading="lazy" alt="Tru Studio" style={{ height: 34, width: "auto", alignSelf: "flex-start" }} />
-            <p style={{ margin: 0, maxWidth: "30ch", fontSize: 15, lineHeight: 1.6, color: "var(--muted)" }}>Films and sound for weddings, brands and live events. Filming worldwide.</p>
+            <p style={{ margin: 0, maxWidth: "30ch", fontSize: 15, lineHeight: 1.6, color: "var(--muted)" }}>Films and sound for weddings, brands and live events.</p>
             <Link href="/enquire" className="btn btn-solid" style={{ alignSelf: "flex-start", minHeight: 44, padding: "0 20px" }}>Start an enquiry</Link>
           </div>
           <FootCol title="Work" items={GROUPS[0].items} />
@@ -35,7 +35,7 @@ export default async function SiteFooter() {
         </div>
         <div style={{ marginTop: 40, paddingTop: 20, borderTop: "1px solid var(--line-soft)", display: "flex", flexWrap: "wrap", gap: "12px 32px", justifyContent: "space-between", fontSize: 13, color: "var(--stone)" }}>
           <span>© {new Date().getFullYear()} The Tru Studio, RC 8545211</span>
-          <span>Filming worldwide.</span>
+          <span>Based in Lagos, Nigeria. Filming worldwide.</span>
         </div>
       </div>
     </footer>

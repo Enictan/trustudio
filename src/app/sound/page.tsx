@@ -4,17 +4,17 @@ import Link from "next/link";
 import { Header } from "@/components/Chrome";
 import SiteFooter from "@/components/SiteFooter";
 import SoundPlayer, { type Track } from "@/components/SoundPlayer";
-import { getContent, whatsappLink } from "@/lib/content";
+import { filmPath, getContent, whatsappLink } from "@/lib/content";
 
-const DESCRIPTION = "Mixes, music edits and audio post from the Tru Studio edit suite.";
+const DESCRIPTION = "Custom wedding entrance and first dance mixes, music edits, sound design and audio clean-up, made in the Tru Studio edit suite in Lagos.";
 
 /** A shared mix (/sound?mix=<id>) previews with its own title and cover. */
 export async function generateMetadata({ searchParams }: { searchParams: Promise<{ mix?: string }> }): Promise<Metadata> {
   const id = (await searchParams).mix;
-  if (!id) return { title: "Sound", description: DESCRIPTION, openGraph: og("/og/mix", "Sound · Tru Studio", DESCRIPTION), twitter: { card: "summary_large_image", images: ["/og/mix"] }, alternates: { canonical: "/sound" } };
+  if (!id) return { title: "Wedding Mixes, Music Edits & Sound Design", description: DESCRIPTION, openGraph: og("/og/mix", "Sound · Tru Studio", DESCRIPTION), twitter: { card: "summary_large_image", images: ["/og/mix"] }, alternates: { canonical: "/sound" } };
   const { mixes, films } = await getContent();
   const m = mixes.find((x) => x.id === id && x.audio_url);
-  if (!m) return { title: "Sound", description: DESCRIPTION, openGraph: og("/og/mix", "Sound · Tru Studio", DESCRIPTION), twitter: { card: "summary_large_image", images: ["/og/mix"] }, alternates: { canonical: "/sound" } };
+  if (!m) return { title: "Wedding Mixes, Music Edits & Sound Design", description: DESCRIPTION, openGraph: og("/og/mix", "Sound · Tru Studio", DESCRIPTION), twitter: { card: "summary_large_image", images: ["/og/mix"] }, alternates: { canonical: "/sound" } };
   const film = films.find((f) => f.id === m.film_id);
   // Its own cover if it has one; otherwise the Tru Studio note card with its title.
   const cover = m.cover_url ?? `/og/mix?id=${encodeURIComponent(m.id)}`;
@@ -43,7 +43,7 @@ export default async function SoundPage() {
     .filter((m) => m.audio_url)
     .map((m) => {
       const film = films.find((f) => f.id === m.film_id);
-      return { ...m, cover: m.cover_url ?? "/sound-cover.jpg", scoredFor: film?.title ?? m.film_title, filmHref: film ? `/work?film=${encodeURIComponent(film.id)}` : null };
+      return { ...m, cover: m.cover_url ?? "/sound-cover.jpg", scoredFor: film?.title ?? m.film_title, filmHref: film ? filmPath(film) : null };
     });
   const filmCount = new Set(tracks.map((t) => t.scoredFor).filter(Boolean)).size;
   const wa = whatsappLink(contact.phone, "Hi Tru Studio, I'd like a sound made.");

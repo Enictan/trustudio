@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import type { Content, Job } from "@/lib/content";
+import { filmPath, filmSummary, type Content, type Film, type Job } from "@/lib/content";
 
 export const SITE = "https://www.thetrustudio.com";
 
@@ -21,15 +21,36 @@ export function studioJsonLd(contact: Content["contact"]) {
     url: SITE,
     logo: `${SITE}/icon.png`,
     image: `${SITE}/stills/hero.jpg`,
-    description: "Wedding, brand, documentary and live films, plus sound design and mixing. Filming wherever the story is.",
+    description: "Wedding, brand, documentary and live event films, plus sound design and mixing. Based in Lagos, Nigeria, filming worldwide.",
     slogan: "Everything starts with a story",
     ...(contact.email ? { email: contact.email } : {}),
     ...(contact.phone ? { telephone: contact.phone } : {}),
     address: { "@type": "PostalAddress", addressLocality: "Lagos", addressCountry: "NG" },
-    areaServed: [{ "@type": "Country", name: "Nigeria" }, "Worldwide"],
-    knowsAbout: ["Wedding films", "Brand films", "Documentary", "Livestreaming", "Sound design", "Audio mixing"],
+    areaServed: [{ "@type": "City", name: "Lagos" }, { "@type": "Country", name: "Nigeria" }, "Worldwide"],
+    knowsAbout: ["Wedding videography", "Wedding films", "Corporate event videography", "Brand films", "Documentary", "Livestreaming", "Sound design", "Audio mixing"],
     ...(insta ? { sameAs: [insta] } : {}),
   };
+}
+
+/** Absolute address of a picture or file on this site or elsewhere. */
+const abs = (u: string) => (u.startsWith("/") ? `${SITE}${u}` : u);
+/** Where a film plays: a file, or YouTube's or Vimeo's player. */
+export function videoSource(url: string): { file?: string; player?: string } {
+  const yt = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{11})/), vimeo = url.match(/vimeo\.com\/(?:video\/)?(\d+)/);
+  return yt ? { player: `https://www.youtube.com/embed/${yt[1]}` } : vimeo ? { player: `https://player.vimeo.com/video/${vimeo[1]}` } : { file: abs(url) };
+}
+/** Tells Google a film is a video, so it can show in video results. Null until it has everything Google asks for. */
+export function filmJsonLd(f: Film) {
+  if (!f.video_url || !f.poster_url || !f.created_at) return null;
+  const v = videoSource(f.video_url);
+  return {
+    "@context": "https://schema.org", "@type": "VideoObject", name: f.title, description: filmSummary(f), thumbnailUrl: [abs(f.poster_url)], uploadDate: f.created_at,
+    url: `${SITE}${filmPath(f)}`, ...(v.file ? { contentUrl: v.file } : { embedUrl: v.player }), publisher: { "@id": `${SITE}/#studio` }, ...(f.city ? { contentLocation: { "@type": "Place", name: f.city } } : {}),
+  };
+}
+/** "Home › Films › Ile Oko Ya" under a result. */
+export function crumbsJsonLd(items: [string, string][]) {
+  return { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [["Home", "/"] as [string, string], ...items].map(([name, path], i) => ({ "@type": "ListItem", position: i + 1, name, item: `${SITE}${path}` })) };
 }
 
 const EMPLOYMENT: Record<string, string> = { intern: "INTERN", career: "FULL_TIME", freelance: "CONTRACTOR", gig: "TEMPORARY" };

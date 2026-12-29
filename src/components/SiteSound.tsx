@@ -7,6 +7,8 @@ type Tune = { title: string; url: string };
 
 const KEY = "ts-music"; // "off" once the visitor mutes; remembered across visits
 const VOLUME = 0.32;
+/** Pages where the music never starts by itself: Sound has its own player, and burial pages are marked data-quiet. */
+const quiet = (path: string) => path.startsWith("/sound") || !!document.querySelector("main[data-quiet]");
 
 /**
  * Background music for the whole site. Browsers only allow sound after the visitor's first tap,
@@ -64,7 +66,8 @@ export default function SiteSound({ tunes }: { tunes: Tune[] }) {
     const first = (e: Event) => {
       if (btn.current && e.target instanceof Node && btn.current.contains(e.target)) return;
       remove();
-      if (!yielded.current && !pathname.startsWith("/sound")) start();
+      if (document.documentElement.dataset.film) { yielded.current = true; return; } // a film is open: wait until it closes
+      if (!yielded.current && !quiet(window.location.pathname)) start();
     };
     const remove = () => ["pointerdown", "keydown"].forEach((t) => window.removeEventListener(t, first, true));
     ["pointerdown", "keydown"].forEach((t) => window.addEventListener(t, first, true));
@@ -99,7 +102,7 @@ export default function SiteSound({ tunes }: { tunes: Tune[] }) {
 
   // The Sound page has its own player: pause there, carry on when the visitor leaves it
   useEffect(() => {
-    if (pathname.startsWith("/sound")) { if (on) { yielded.current = true; stop(); } }
+    if (quiet(pathname)) { if (on) { yielded.current = true; stop(); } }
     else if (yielded.current && !muted) {
       const others = Array.from(document.querySelectorAll("video, audio")).filter((m) => m !== audio.current) as HTMLMediaElement[];
       if (!others.some((m) => !m.paused && !m.muted)) { yielded.current = false; start(); }
@@ -109,8 +112,8 @@ export default function SiteSound({ tunes }: { tunes: Tune[] }) {
 
   // Films in an embedded player (YouTube, Vimeo) can't be heard from here, so the player says when one opens
   useEffect(() => {
-    const open = () => { if (audio.current && !audio.current.paused) { yielded.current = true; stop(); } };
-    const close = () => { if (yielded.current && !muted) { yielded.current = false; start(); } };
+    const open = () => { yielded.current = true; stop(); };
+    const close = () => { if (yielded.current && !muted && !quiet(window.location.pathname)) { yielded.current = false; start(); } };
     window.addEventListener("ts-film-open", open);
     window.addEventListener("ts-film-close", close);
     return () => { window.removeEventListener("ts-film-open", open); window.removeEventListener("ts-film-close", close); };

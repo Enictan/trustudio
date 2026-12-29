@@ -9,7 +9,7 @@ import { getContent } from "@/lib/content";
 import { CREW, STATS } from "@/lib/studio";
 import Img from "@/components/Img";
 
-export const metadata: Metadata = { title: "Studio", description: "The people behind Tru Studio, and how we make films and sound.", openGraph: og("/stills/s14.jpg"), alternates: { canonical: "/studio" } };
+export const metadata: Metadata = { title: "About Our Film Studio in Lagos", description: "Meet the cinematographers and editors behind Tru Studio, a film and sound studio in Lagos, Nigeria, and see how we work from enquiry to finished film.", openGraph: og("/stills/s14.jpg"), alternates: { canonical: "/studio" } };
 export const revalidate = 60;
 
 export default async function StudioPage() {

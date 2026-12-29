@@ -14,9 +14,9 @@ export const revalidate = 60;
 
 const SERVICES = [
   { title: "Weddings", line: "Traditional and white weddings, at home and abroad", img: "/stills/s5.jpg", alt: "A bride at a window in her gown", href: "/weddings" },
-  { title: "Brands and corporate", line: "Launches, conferences and campaign films", img: "/stills/s38.jpg", alt: "Event styling at a brand launch", href: "/work#brands" },
-  { title: "Live and livestream", line: "Multi-camera events, streamed as they happen", img: "/stills/s20.jpg", alt: "A guest filming on her phone", href: "/work#live" },
-  { title: "Film and documentary", line: "Stories, portraits and commissioned films", img: "/stills/s35.jpg", alt: "A woman in a plum gele and lace", href: "/work#film" },
+  { title: "Brands and corporate", line: "Launches, conferences and campaign films", img: "/stills/s38.jpg", alt: "Event styling at a brand launch", href: "/corporate-event-videography" },
+  { title: "Live and livestream", line: "Multi-camera events, streamed as they happen", img: "/stills/s20.jpg", alt: "A guest filming on her phone", href: "/live-streaming" },
+  { title: "Film and documentary", line: "Stories, portraits and commissioned films", img: "/stills/s35.jpg", alt: "A woman in a plum gele and lace", href: "/documentary-films" },
 ];
 
 const BARS = [30, 55, 80, 45, 70, 100, 60, 40, 75, 90, 50, 65, 35, 85, 55, 30, 60, 45, 70, 40];
@@ -36,7 +36,7 @@ export default async function Home() {
           <HeroVideo src="/reel-loop.mp4" portraitSrc="/reel-loop-portrait.mp4" poster="/stills/hero.jpg" alt="Moments from Tru Studio films" />
           <div className="scrim-side" aria-hidden="true" style={{ position: "absolute", inset: 0, background: "linear-gradient(90deg, rgba(14,13,12,0.8) 0%, rgba(14,13,12,0.4) 40%, rgba(14,13,12,0) 65%), linear-gradient(180deg, rgba(14,13,12,0.6) 0%, rgba(14,13,12,0) 20%, rgba(14,13,12,0) 60%, rgba(14,13,12,0.35) 100%)" }} />
           <div className="photo-hero-copy" style={{ maxWidth: 760 }}>
-            <p style={{ margin: 0, fontSize: 15, color: "var(--ink-on-glass)" }}>Film and sound studio · Filming worldwide</p>
+            <p style={{ margin: 0, fontSize: 15, color: "var(--ink-on-glass)" }}>Film and sound studio in Lagos · Filming worldwide</p>
             <h1 className="h-mega">Everything starts with a story.</h1>
             <p className="lead" style={{ maxWidth: "44ch" }}>Films and sound for weddings, brands, live events and documentaries, shot, edited and mixed under one roof.</p>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>

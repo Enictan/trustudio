@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import FilmPlayer from "@/components/FilmPlayer";
-import { CATEGORY_LABEL, metaLine, type Film, type FilmCategory } from "@/lib/content";
+import { CATEGORY_LABEL, filmPath, metaLine, type Film, type FilmCategory } from "@/lib/content";
 import Img from "@/components/Img";
 import { track } from "@/lib/visits";
 
@@ -79,14 +79,14 @@ export default function WorkBrowser({ films, initialFilm }: { films: Film[]; ini
             <h2 className="h-section" style={{ padding: "0 var(--gutter)", fontSize: 22 }}>{row.title}</h2>
             <div className="row-scroll">
               {row.items.map((f) => (
-                <button key={`${row.id}-${f.id}`} type="button" className="poster" onClick={() => show(f.id)}>
+                <a key={`${row.id}-${f.id}`} href={filmPath(f)} className="poster" onClick={(e) => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); show(f.id); }}>
                   {f.poster_url && <Img src={f.poster_url} sizes="(max-width: 900px) 65vw, 380px" alt="" className="cover" loading="lazy" />}
                   <span className="scrim-bottom" />
                   <span style={{ position: "absolute", left: 16, right: 16, bottom: 14, display: "flex", flexDirection: "column", gap: 2 }}>
                     <span style={{ fontSize: 16, fontWeight: 600, letterSpacing: "-0.01em" }}>{f.title}</span>
                     <span style={{ fontSize: 12, color: "var(--ink-on-glass)" }}>{metaLine(f)}</span>
                   </span>
-                </button>
+                </a>
               ))}
             </div>
           </section>
@@ -120,7 +120,10 @@ export default function WorkBrowser({ films, initialFilm }: { films: Film[]; ini
                 <h2 style={{ margin: 0, fontWeight: 600, fontSize: "clamp(30px, 3.6vw, 46px)", lineHeight: 1.02, letterSpacing: "-0.035em" }}>{open.title}</h2>
                 <p style={{ margin: 0, fontSize: 15, color: "var(--ink-soft)" }}>{metaLine(open)}</p>
                 {open.story && <p style={{ margin: 0, fontSize: 17, lineHeight: 1.65, color: "var(--ink-on-glass)" }}>{open.story}</p>}
-                <Link href="/enquire" className="btn btn-solid" style={{ alignSelf: "flex-start", marginTop: 8 }}>Enquire about a film like this</Link>
+                <span style={{ display: "flex", flexWrap: "wrap", gap: 10, marginTop: 8 }}>
+                  <Link href="/enquire" className="btn btn-solid">Enquire about a film like this</Link>
+                  {open.id !== "reel" && <Link href={filmPath(open)} className="btn btn-outline">Film page</Link>}
+                </span>
               </div>
               {(open.crew || open.planner) && (
                 <dl style={{ flex: "1 1 200px", minWidth: 0, margin: 0, display: "grid", gridTemplateColumns: "auto 1fr", gap: "10px 16px", fontSize: 15, lineHeight: 1.5, alignContent: "start" }}>

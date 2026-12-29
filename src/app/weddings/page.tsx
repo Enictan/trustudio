@@ -9,12 +9,19 @@ import { getContent, whatsappLink } from "@/lib/content";
 import Img from "@/components/Img";
 
 export const metadata: Metadata = {
-  title: "Wedding films",
-  description: "Yoruba, Igbo, Hausa and white wedding films by Tru Studio, at home and abroad.",
+  title: "Wedding Videographer in Lagos, Nigeria",
+  description: "Wedding films by Tru Studio, Lagos: Yoruba, Igbo, Hausa and white weddings, across Nigeria and abroad. A recap film first, then the full film. Check your date.",
   openGraph: og("/stills/s5.jpg"),
   alternates: { canonical: "/weddings" },
 };
 export const revalidate = 60;
+
+const KINDS = [
+  ["Yoruba traditional weddings", "The engagement from the families' arrival to the alaga's last joke: the groom's prostration, the letter reading, the unveiling and the aso-oke."],
+  ["Igbo traditional weddings", "The igba nkwu and everything around it: the bride's dances, the search for the groom with the cup of palm wine, and both families' blessings."],
+  ["Hausa weddings", "The kamu, the wedding fatiha and the walima, filmed with respect for how each family wants its day kept."],
+  ["White weddings and receptions", "Getting ready, the vows, the first dance and the party after, with the sound of the speeches kept clear."],
+];
 
 export default async function WeddingsPage() {
   const { films, testimonials, contact } = await getContent();
@@ -32,7 +39,7 @@ export default async function WeddingsPage() {
           <Img priority sizes="100vw" src="/stills/s5.jpg" alt="A bride at a window in her gown" className="cover hero-media fade-bottom" style={{ objectPosition: "40% 35%" }} />
           <div className="scrim-side" aria-hidden="true" style={{ position: "absolute", inset: 0, background: "linear-gradient(270deg, rgba(14,13,12,0.86) 0%, rgba(14,13,12,0.62) 36%, rgba(14,13,12,0) 64%), linear-gradient(180deg, rgba(14,13,12,0.6) 0%, rgba(14,13,12,0) 20%, rgba(14,13,12,0) 62%, rgba(14,13,12,0.35) 100%)" }} />
           <div className="photo-hero-copy hero-right" style={{ alignSelf: "flex-end", width: "min(620px, 100%)", boxSizing: "content-box" }}>
-            <p style={{ margin: 0, fontSize: 15, color: "var(--ink-on-glass)" }}>Wedding films, wherever you are</p>
+            <p style={{ margin: 0, fontSize: 15, color: "var(--ink-on-glass)" }}>Wedding films in Lagos, and wherever you are</p>
             <h1 className="h-mega">The day, as it felt.</h1>
             <p className="lead" style={{ maxWidth: "40ch" }}>Yoruba, Igbo, Hausa and white weddings, filmed by a small crew that gets to know your families first.</p>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
@@ -58,6 +65,15 @@ export default async function WeddingsPage() {
             </FilmPanel>
           </section>
         )}
+
+        <section className="pad sec">
+          <div className="split-2">
+            <h2 className="h-display">Every part of a Nigerian wedding</h2>
+            <dl className="facts">
+              {KINDS.map(([t, d]) => <div key={t}><dt>{t}</dt><dd>{d}</dd></div>)}
+            </dl>
+          </div>
+        </section>
 
         <Timeline
           title="How it works"
