@@ -5,6 +5,7 @@ import Link from "next/link";
 import FilmPlayer from "@/components/FilmPlayer";
 import { CATEGORY_LABEL, metaLine, type Film, type FilmCategory } from "@/lib/content";
 import Img from "@/components/Img";
+import { track } from "@/lib/visits";
 
 const ORDER: FilmCategory[] = ["wedding", "brands", "film", "live", "birthday", "burial"];
 const REEL: Film = { id: "reel", title: "Tru Studio reel", category: "wedding", kind: "Showreel", city: null, year: null, story: "A few moments from the films we've made.", poster_url: "/stills/hero.jpg", video_url: "/reel.mp4", planner: null, crew: null, featured: false };
@@ -26,6 +27,9 @@ export default function WorkBrowser({ films, initialFilm }: { films: Film[]; ini
     window.addEventListener("keydown", onKey);
     return () => { document.body.style.overflow = ""; window.removeEventListener("keydown", onKey); };
   }, [open]);
+
+  // For the dashboard's Website → Stats
+  useEffect(() => { if (playing && open) track("film", open.id); }, [playing, open]);
 
   function show(id: string, play = false) { setOpenId(id); setPlaying(play); }
   function close() {

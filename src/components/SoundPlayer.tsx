@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { mmss, type Mix } from "@/lib/content";
+import { track } from "@/lib/visits";
 import Img from "@/components/Img";
 
 const MOODS = ["All", "Cinematic", "Afro", "Celebration", "Emotional", "Ambient"];
@@ -124,6 +125,9 @@ export default function SoundPlayer({ tracks }: { tracks: Track[] }) {
     if (typeof j?.likes === "number") setLikes((m) => ({ ...m, [t.id]: j.likes as number }));
   }
 
+  // For the dashboard's Website → Stats: a mix the visitor chose to hear
+  useEffect(() => { if (playing && cur) track("mix", cur.id); }, [playing, cur]);
+
   // A new mix starts from the top, on our mix
   useEffect(() => { setSide("mix"); setTime(0); }, [sel]);
 
@@ -195,7 +199,7 @@ export default function SoundPlayer({ tracks }: { tracks: Track[] }) {
                 <Heart on={liked.includes(cur.id)} />{(likes[cur.id] ?? 0) > 0 && <span className="np-act-n">{likes[cur.id]}</span>}
               </button>
               <button type="button" className="np-act" aria-label={`Share ${cur.title}`} onClick={() => share(cur)}><ShareIcon /></button>
-              {downloadHref(cur) && <a className="np-act" href={downloadHref(cur)!} download aria-label={`Download ${cur.title}`}><DownloadIcon /></a>}
+              {downloadHref(cur) && <a className="np-act" href={downloadHref(cur)!} download onClick={() => track("download", cur.id)} aria-label={`Download ${cur.title}`}><DownloadIcon /></a>}
             </div>
             {cur.original_url && (
               <div role="group" aria-label="Compare" className="ab-switch ab-mini">

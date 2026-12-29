@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "@fontsource-variable/inter";
 import "./globals.css";
 import SiteSound from "@/components/SiteSound";
+import Visits from "@/components/Visits";
 import { getContent } from "@/lib/content";
 import { JsonLd, og, studioJsonLd } from "@/lib/seo";
 
@@ -25,6 +26,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
       <body>
         <JsonLd data={studioJsonLd(contact)} />
         {children}
+        <Visits />
         <SiteSound tunes={tunes} />
       </body>
     </html>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { visitSource } from "@/lib/visits";
 
 // Keys match the dashboard's event types, so enquiries arrive already sorted.
 const KINDS = [
@@ -28,7 +29,7 @@ export default function EnquiryForm({ defaultType }: { defaultType?: string }) {
     if (String(body.full_name ?? "").trim().length < 2) return setError("Please tell us your name.");
     if (String(body.phone ?? "").replace(/\D/g, "").length < 7) return setError("Please add a WhatsApp or phone number so we can reply.");
     setState("sending");
-    const res = await fetch("/api/enquire", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    const res = await fetch("/api/enquire", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...body, web_from: visitSource() }) });
     const j = await res.json().catch(() => ({}));
     if (!res.ok) { setState("idle"); return setError(j.error ?? "Something went wrong. Please try again."); }
     setState("sent");

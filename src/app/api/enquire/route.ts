@@ -23,6 +23,7 @@ export async function POST(request: Request) {
     how_heard: "Website",
     website: str("website", 200), // honeypot, passed through
     src: "website",
+    web_from: str("web_from", 60) || null, // what brought them to the site, for the dashboard's Website → Stats
   };
 
   try {
