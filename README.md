@@ -8,7 +8,7 @@ The public site for Tru Studio, thetrustudio.com. Built with Next.js 15 and Tail
 - `/films/<title>-<id>` One page per film (`src/app/films/[slug]`), with its video details for Google. Addresses come from `filmPath` in `src/lib/content.ts`
 - `/corporate-event-videography`, `/live-streaming`, `/documentary-films`, `/birthday-videography`, `/burial-videography`: a page per kind of work, words in `src/lib/services.ts`. Google is only shown a page once a film in its category is published
 
-Search: titles and descriptions sit in each page's `metadata`; what Google reads is in `src/lib/seo.tsx`; the page list is `src/app/sitemap.ts`. To verify Search Console, set `GOOGLE_SITE_VERIFICATION` in Vercel and redeploy.
+Search: titles and descriptions sit in each page's `metadata`; what Google reads is in `src/lib/seo.tsx`; the page list is `src/app/sitemap.ts`. The Search Console check is the `verification` line in `src/app/layout.tsx`; keep it there.
 
 Old addresses (`/livestreams`, `/about`, `/contact`) redirect to where that content lives now.
 

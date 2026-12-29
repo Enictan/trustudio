@@ -12,8 +12,8 @@ export const metadata: Metadata = {
   description: "Tru Studio is a film and sound studio in Lagos, Nigeria. Wedding films, corporate event videos, brand films, documentaries and livestreams, at home and abroad.",
   openGraph: og("/stills/hero.jpg"),
   twitter: { card: "summary_large_image" },
-  // Google Search Console's "HTML tag" check: paste its code into this Vercel setting.
-  ...(process.env.GOOGLE_SITE_VERIFICATION ? { verification: { google: process.env.GOOGLE_SITE_VERIFICATION } } : {}),
+  // Proves to Google Search Console that this site is ours. Not a secret. Keep it: Google checks again from time to time.
+  verification: { google: "cFW_SBYXMcWUMKYJAtpDKhVq4pN43MbYZEtGoZ2VQVc" },
 };
 
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
