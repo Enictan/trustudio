@@ -12,6 +12,8 @@ export type Film = {
   city: string | null;
   year: number | null;
   story: string | null;
+  /** The couple's own story, for the film's page (dashboard v83; may be absent). */
+  couple_story?: { headline: string; text: string } | null;
   poster_url: string | null;
   video_url: string | null;
   planner: string | null;
@@ -120,7 +122,7 @@ export function filmKind(f: Pick<Film, "kind" | "category">): string {
 export function filmSummary(f: Film): string {
   const where = [f.city && `in ${f.city}`, f.year].filter(Boolean).join(", ");
   const first = `${f.title}: a ${filmKind(f).toLowerCase()}${where ? ` ${where}` : ""} by Tru Studio, Lagos.`;
-  const all = f.story ? `${first} ${f.story}` : first;
+  const said = f.story ?? f.couple_story?.text.replace(/\s+/g, " "), all = said ? `${first} ${said}` : first;
   return all.length <= 180 ? all : `${all.slice(0, 177).replace(/\s+\S*$/, "")}…`;
 }
 
